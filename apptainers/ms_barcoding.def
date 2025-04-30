@@ -1,0 +1,109 @@
+Bootstrap: docker
+From: ubuntu
+IncludeCmd: yes
+
+%files
+    ../prosit/models/spectra /root/model_spectra
+    ../prosit/models/irt /root/model_irt
+    ms_barcoding.yaml /opt/ms_barcoding.yaml
+    ../prosit
+    /etc/apt/sources.list
+
+%post
+    apt-get update
+    apt-get install -y curl tar bzip2
+    apt-get install -y -q libssl3t64 perl-base
+    apt-get install -y python3-pip python-is-python3
+    apt-get install -y mono-complete
+    apt-get install -y ca-certificates git wget
+    apt-get update && apt-get install -y slurm-client
+    apt-get update && apt-get install -y \
+        build-essential \
+        gfortran \
+        wget \
+        unzip
+    apt-get clean
+
+
+    # Install Python 2.7
+    cd /usr/src
+    wget https://www.python.org/ftp/python/2.7.18/Python-2.7.18.tgz
+    tar xzf Python-2.7.18.tgz
+    cd Python-2.7.18
+    ./configure --prefix=/opt/python2
+    make -j$(nproc)
+    make install
+
+    # Install Python 3.9
+    cd /usr/src
+    wget https://www.python.org/ftp/python/3.9.19/Python-3.9.19.tgz
+    tar xzf Python-3.9.19.tgz
+    cd Python-3.9.19
+    ./configure --prefix=/opt/python3
+    make -j$(nproc)
+    make install
+
+
+    # Download and install PEAR
+    wget https://codeload.github.com/tseemann/PEAR/tar.gz/refs/tags/0.9.11 -O pear.tar.gz
+    tar -xzf pear.tar.gz
+    cd PEAR-0.9.11
+    ./configure
+    make
+    make install
+
+    # Building DNAWorks
+    # Set working directory
+    mkdir -p /opt/dnaworks
+    cd /opt/dnaworks
+
+    # Clone the DNAWorks repository
+    git clone https://github.com/davidhoover/DNAWorks.git
+    cd DNAWorks
+
+    # Compile the Fortran source code
+    make
+
+    # Move the compiled binary to /usr/local/bin
+    cp dnaworks /usr/local/bin/DNAWorks
+
+
+    # Install Micromamba
+    curl -Ls https://micro.mamba.pm/api/micromamba/linux-64/latest | tar -xvj bin/micromamba
+    mkdir -p /opt/micromamba
+    mv bin/micromamba /opt/micromamba/micromamba
+    chmod +x /opt/micromamba/micromamba
+
+    # Set up Micromamba shell initialization
+    export MAMBA_ROOT_PREFIX=/opt/micromamba
+    /opt/micromamba/micromamba shell init -s bash
+    bash -c "source ~/.bashrc"
+
+    # Create and configure Micromamba environment
+    /opt/micromamba/micromamba create -y --file /opt/ms_barcoding.yaml -n ms_barcoding
+    /opt/micromamba/micromamba clean -a -y
+
+    # Common symlinks for IPD
+    ln -s /net/databases /databases
+    ln -s /net/software /software
+    ln -s /home /mnt/home
+    ln -s /projects /mnt/projects
+    ln -s /net /mnt/net
+    ln -s /opt/python3/bin/python3 /usr/local/bin/python3
+    ln -s /opt/python3/bin/python3 /usr/local/bin/python
+    ln -s /opt/python2/bin/python2 /usr/local/bin/python2
+
+    # could also apt-get install comet-ms
+    wget -O /usr/bin/comet https://github.com/UWPR/Comet/releases/download/v2023.01.2/comet.linux.exe
+    chmod a+x /usr/bin/comet
+
+
+%environment
+    export MAMBA_ROOT_PREFIX=/opt/micromamba
+    export SINGULARITY_SHELL=/bin/bash
+    export PATH="/opt/micromamba:$PATH"
+    export PATH=/usr/local/bin:$PATH
+
+%runscript
+    micromamba run -n ms_barcoding python "$@"
+

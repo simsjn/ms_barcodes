@@ -1,0 +1,4 @@
+ChromatogramID,folder_path,Description,SystemName,MethodStartTime,ChromatogramPos,channel
+132434,/Iceman/Baker Lab/koepnick,210618_df12.34_1000uL 001,Iceman,2021-06-18 12:31:47,1,UV 1_280
+132434,/Iceman/Baker Lab/koepnick,210618_df12.34_1000uL 001,Iceman,2021-06-18 12:31:47,2,UV 2_260
+132434,/Iceman/Baker Lab/koepnick,210618_df12.34_1000uL 001,Iceman,2021-06-18 12:31:47,3,UV 3_215

@@ -1,0 +1,4 @@
+ChromatogramID,folder_path,Description,SystemName,MethodStartTime,ChromatogramPos,channel
+132451,/Wolfman/Thomas/20210616_mb_lib_JS/SEC_autosampler_0_25mlfr_dump20+,1_pTL13.6(637596298852508354),Wolfman,2021-06-18 16:18:06,1,UV 1_280
+132451,/Wolfman/Thomas/20210616_mb_lib_JS/SEC_autosampler_0_25mlfr_dump20+,1_pTL13.6(637596298852508354),Wolfman,2021-06-18 16:18:06,2,UV 2_260
+132451,/Wolfman/Thomas/20210616_mb_lib_JS/SEC_autosampler_0_25mlfr_dump20+,1_pTL13.6(637596298852508354),Wolfman,2021-06-18 16:18:06,3,UV 3_215

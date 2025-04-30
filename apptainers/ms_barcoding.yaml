@@ -1,0 +1,47 @@
+name: ms_barcoding
+channels:
+  - conda-forge
+  - bioconda
+dependencies:
+  - biopython # needed?
+  - dateparser
+  - decorator
+  - edlib
+  - fire
+  - flask
+  - glob2
+  - google-api-python-client
+  - ipykernel
+  - ipython
+  - joblib  
+  - jupyter
+  - keras
+  - lxml
+  - matplotlib  
+  - mock  
+  - natsort
+  - numpy  
+  - openms
+  - openpyxl  
+  - pandas
+  - parse
+  - proteowizard
+  - pygsheets
+  - pymysql
+  - pytables
+  - pyteomics
+  - python-levenshtein
+  - python-slugify
+  - python-wget
+  - pyyaml
+  - seaborn
+  - snakemake
+  - scikit-learn
+  - tensorflow-cpu
+  - tqdm
+  - thermorawfileparser
+  - wget
+  - xarray
+
+  - pip:
+    - ../prosit/ 

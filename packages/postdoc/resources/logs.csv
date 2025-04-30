@@ -1,0 +1,27 @@
+--2023-05-02 14:55:34--  https://docs.google.com/spreadsheets/d/1qO-Rp_G0Reb92f9J-G69gm5NAJDUxEVcnx45VHhWc5E/export?format=csv&gid=916229550
+Resolving docs.google.com (docs.google.com)... 142.250.217.110, 2607:f8b0:400a:80b::200e
+Connecting to docs.google.com (docs.google.com)|142.250.217.110|:443... connected.
+HTTP request sent, awaiting response... 302 Moved Temporarily
+Location: https://accounts.google.com/ServiceLogin?service=wise&passive=1209600&osid=1&continue=https://docs.google.com/spreadsheets/d/1qO-Rp_G0Reb92f9J-G69gm5NAJDUxEVcnx45VHhWc5E/export?format%3Dcsv%26gid%3D916229550&followup=https://docs.google.com/spreadsheets/d/1qO-Rp_G0Reb92f9J-G69gm5NAJDUxEVcnx45VHhWc5E/export?format%3Dcsv%26gid%3D916229550&ltmpl=sheets [following]
+--2023-05-02 14:55:35--  https://accounts.google.com/ServiceLogin?service=wise&passive=1209600&osid=1&continue=https://docs.google.com/spreadsheets/d/1qO-Rp_G0Reb92f9J-G69gm5NAJDUxEVcnx45VHhWc5E/export?format%3Dcsv%26gid%3D916229550&followup=https://docs.google.com/spreadsheets/d/1qO-Rp_G0Reb92f9J-G69gm5NAJDUxEVcnx45VHhWc5E/export?format%3Dcsv%26gid%3D916229550&ltmpl=sheets
+Resolving accounts.google.com (accounts.google.com)... 142.250.217.77, 2607:f8b0:400a:80a::200d
+Connecting to accounts.google.com (accounts.google.com)|142.250.217.77|:443... connected.
+HTTP request sent, awaiting response... 302 Moved Temporarily
+Location: https://accounts.google.com/InteractiveLogin?continue=https://docs.google.com/spreadsheets/d/1qO-Rp_G0Reb92f9J-G69gm5NAJDUxEVcnx45VHhWc5E/export?format%3Dcsv%26gid%3D916229550&followup=https://docs.google.com/spreadsheets/d/1qO-Rp_G0Reb92f9J-G69gm5NAJDUxEVcnx45VHhWc5E/export?format%3Dcsv%26gid%3D916229550&ltmpl=sheets&osid=1&passive=1209600&service=wise&ifkv=Af_xneF6G1mKJG4xDLiNUgMkf_iBB5pN6gZkNMG8Z1X8BROMK_Uvz7S4y3s-1hqFLh7U_WPTZk1LLw [following]
+--2023-05-02 14:55:35--  https://accounts.google.com/InteractiveLogin?continue=https://docs.google.com/spreadsheets/d/1qO-Rp_G0Reb92f9J-G69gm5NAJDUxEVcnx45VHhWc5E/export?format%3Dcsv%26gid%3D916229550&followup=https://docs.google.com/spreadsheets/d/1qO-Rp_G0Reb92f9J-G69gm5NAJDUxEVcnx45VHhWc5E/export?format%3Dcsv%26gid%3D916229550&ltmpl=sheets&osid=1&passive=1209600&service=wise&ifkv=Af_xneF6G1mKJG4xDLiNUgMkf_iBB5pN6gZkNMG8Z1X8BROMK_Uvz7S4y3s-1hqFLh7U_WPTZk1LLw
+Reusing existing connection to accounts.google.com:443.
+HTTP request sent, awaiting response... 302 Moved Temporarily
+Location: https://accounts.google.com/v3/signin/identifier?dsh=S-1476260227%3A1683064535403486&continue=https%3A%2F%2Fdocs.google.com%2Fspreadsheets%2Fd%2F1qO-Rp_G0Reb92f9J-G69gm5NAJDUxEVcnx45VHhWc5E%2Fexport%3Fformat%3Dcsv%26gid%3D916229550&followup=https%3A%2F%2Fdocs.google.com%2Fspreadsheets%2Fd%2F1qO-Rp_G0Reb92f9J-G69gm5NAJDUxEVcnx45VHhWc5E%2Fexport%3Fformat%3Dcsv%26gid%3D916229550&ifkv=Af_xneHlhMtFMjEf3ij3UihlZh1o-M7f7eGY0hhskirFj-MZ_AyoD9Wq9aSDis5gNVYqAz0xvZGY2A&ltmpl=sheets&osid=1&passive=1209600&service=wise&flowName=WebLiteSignIn&flowEntry=ServiceLogin [following]
+--2023-05-02 14:55:35--  https://accounts.google.com/v3/signin/identifier?dsh=S-1476260227%3A1683064535403486&continue=https%3A%2F%2Fdocs.google.com%2Fspreadsheets%2Fd%2F1qO-Rp_G0Reb92f9J-G69gm5NAJDUxEVcnx45VHhWc5E%2Fexport%3Fformat%3Dcsv%26gid%3D916229550&followup=https%3A%2F%2Fdocs.google.com%2Fspreadsheets%2Fd%2F1qO-Rp_G0Reb92f9J-G69gm5NAJDUxEVcnx45VHhWc5E%2Fexport%3Fformat%3Dcsv%26gid%3D916229550&ifkv=Af_xneHlhMtFMjEf3ij3UihlZh1o-M7f7eGY0hhskirFj-MZ_AyoD9Wq9aSDis5gNVYqAz0xvZGY2A&ltmpl=sheets&osid=1&passive=1209600&service=wise&flowName=WebLiteSignIn&flowEntry=ServiceLogin
+Reusing existing connection to accounts.google.com:443.
+HTTP request sent, awaiting response... 200 OK
+Length: unspecified [text/html]
+Saving to: ‘downloaded_content.csv’
+
+     0K .......... .......... .......... .......... .......... 5.51M
+    50K .......... .......... .......... .......... .......... 4.51M
+   100K .......... .......... .......... .......... .......... 15.9M
+   150K                                                         384G=0.02s
+
+2023-05-02 14:55:35 (6.44 MB/s) - ‘downloaded_content.csv’ saved [153806]
+

@@ -1,0 +1,4 @@
+ChromatogramID,folder_path,Description,SystemName,MethodStartTime,ChromatogramPos,channel
+127151,/Slider/Baker Lab/koepnick,210425_df12.21_soluble_lysate_1000uL 003,Slider,2021-04-25 15:37:21,1,UV 1_280
+127151,/Slider/Baker Lab/koepnick,210425_df12.21_soluble_lysate_1000uL 003,Slider,2021-04-25 15:37:21,2,UV 2_260
+127151,/Slider/Baker Lab/koepnick,210425_df12.21_soluble_lysate_1000uL 003,Slider,2021-04-25 15:37:21,3,UV 3_220

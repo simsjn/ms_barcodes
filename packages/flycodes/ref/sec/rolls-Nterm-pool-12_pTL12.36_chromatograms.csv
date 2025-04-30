@@ -1,0 +1,5 @@
+ChromatogramID,folder_path,Description,SystemName,MethodStartTime,ChromatogramPos,channel
+133505,/Slider/Baker Lab/Stacey/20210630_barcoded_rickrolls,ptl12.36_slider_25mMTris150mMnacl_0.25mlfr 001,Slider,2021-06-30 17:48:15,1,UV 1_280
+133505,/Slider/Baker Lab/Stacey/20210630_barcoded_rickrolls,ptl12.36_slider_25mMTris150mMnacl_0.25mlfr 001,Slider,2021-06-30 17:48:15,2,UV 2_260
+133505,/Slider/Baker Lab/Stacey/20210630_barcoded_rickrolls,ptl12.36_slider_25mMTris150mMnacl_0.25mlfr 001,Slider,2021-06-30 17:48:15,3,UV 3_230
+133505,/Slider/Baker Lab/Stacey/20210630_barcoded_rickrolls,ptl12.36_slider_25mMTris150mMnacl_0.25mlfr 001,Slider,2021-06-30 17:48:15,17,"UV 1_280_CUT_TEMP@100,BASEM"

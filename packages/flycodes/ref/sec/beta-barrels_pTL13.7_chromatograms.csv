@@ -1,0 +1,4 @@
+ChromatogramID,folder_path,Description,SystemName,MethodStartTime,ChromatogramPos,channel
+132186,/Fanboy/DavidKim/20210616_sbb_protease_stable_pool_barcoded,protease_stable_barcoded_pool 001,Fanboy,2021-06-16 14:27:37,1,UV 1_280
+132186,/Fanboy/DavidKim/20210616_sbb_protease_stable_pool_barcoded,protease_stable_barcoded_pool 001,Fanboy,2021-06-16 14:27:37,2,UV 2_260
+132186,/Fanboy/DavidKim/20210616_sbb_protease_stable_pool_barcoded,protease_stable_barcoded_pool 001,Fanboy,2021-06-16 14:27:37,3,UV 3_230
