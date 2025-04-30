@@ -1,0 +1,27 @@
+Building DAG of jobs...
+Using shell: /usr/bin/bash
+Provided cores: 1 (use --cores to define parallelism)
+Rules claiming more threads will be scaled down.
+Provided resources: gpu_mem_tenths=6
+Job stats:
+job                         count
+------------------------  -------
+all                             1
+complete_ms1_resolution         4
+filter_by_ms1_resolution       80
+generate_peptides               5
+predict_prosit                 35
+total                         125
+
+Select jobs to execute...
+
+[Mon Apr 21 21:44:40 2025]
+rule generate_peptides:
+    output: process/pool1_termR_003_500.27.peptides.csv, process/pool1_termR_003_510.27.peptides.csv, process/pool1_termR_003_520.27.peptides.csv, process/pool1_termR_003_530.27.peptides.csv, process/pool1_termR_003_540.27.peptides.csv, process/pool1_termR_003_550.27.peptides.csv, process/pool1_termR_003_560.27.peptides.csv, process/pool1_termR_003_570.27.peptides.csv, process/pool1_termR_003_580.27.peptides.csv, process/pool1_termR_003_590.27.peptides.csv, process/pool1_termR_003_600.27.peptides.csv, process/pool1_termR_003_610.27.peptides.csv, process/pool1_termR_003_620.27.peptides.csv, process/pool1_termR_003_630.27.peptides.csv, process/pool1_termR_003_640.27.peptides.csv, process/pool1_termR_003_650.27.peptides.csv, process/pool1_termR_003_660.27.peptides.csv, process/pool1_termR_003_670.27.peptides.csv, process/pool1_termR_003_680.27.peptides.csv, process/pool1_termR_003_690.27.peptides.csv, process/pool1_termR_003_700.27.peptides.csv, process/pool1_termR_003_710.27.peptides.csv, process/pool1_termR_003_720.27.peptides.csv, process/pool1_termR_003_730.27.peptides.csv, process/pool1_termR_003_740.27.peptides.csv, process/pool1_termR_003_750.27.peptides.csv, process/pool1_termR_003_760.27.peptides.csv, process/pool1_termR_003_770.27.peptides.csv, process/pool1_termR_003_780.27.peptides.csv, process/pool1_termR_003_790.27.peptides.csv, process/pool1_termR_003_800.27.peptides.csv, process/pool1_termR_003_810.27.peptides.csv, process/pool1_termR_003_820.27.peptides.csv, process/pool1_termR_003_830.27.peptides.csv, process/pool1_termR_003_840.27.peptides.csv
+    jobid: 7
+    reason: Missing output files: process/pool1_termR_003_680.27.peptides.csv, process/pool1_termR_003_540.27.peptides.csv, process/pool1_termR_003_710.27.peptides.csv, process/pool1_termR_003_520.27.peptides.csv, process/pool1_termR_003_770.27.peptides.csv, process/pool1_termR_003_510.27.peptides.csv, process/pool1_termR_003_500.27.peptides.csv, process/pool1_termR_003_810.27.peptides.csv, process/pool1_termR_003_780.27.peptides.csv, process/pool1_termR_003_820.27.peptides.csv, process/pool1_termR_003_720.27.peptides.csv, process/pool1_termR_003_580.27.peptides.csv, process/pool1_termR_003_830.27.peptides.csv, process/pool1_termR_003_590.27.peptides.csv, process/pool1_termR_003_660.27.peptides.csv, process/pool1_termR_003_700.27.peptides.csv, process/pool1_termR_003_650.27.peptides.csv, process/pool1_termR_003_620.27.peptides.csv, process/pool1_termR_003_740.27.peptides.csv, process/pool1_termR_003_750.27.peptides.csv, process/pool1_termR_003_690.27.peptides.csv, process/pool1_termR_003_630.27.peptides.csv, process/pool1_termR_003_670.27.peptides.csv, process/pool1_termR_003_730.27.peptides.csv, process/pool1_termR_003_560.27.peptides.csv, process/pool1_termR_003_800.27.peptides.csv, process/pool1_termR_003_640.27.peptides.csv, process/pool1_termR_003_530.27.peptides.csv, process/pool1_termR_003_840.27.peptides.csv, process/pool1_termR_003_570.27.peptides.csv, process/pool1_termR_003_790.27.peptides.csv, process/pool1_termR_003_760.27.peptides.csv, process/pool1_termR_003_550.27.peptides.csv, process/pool1_termR_003_600.27.peptides.csv, process/pool1_termR_003_610.27.peptides.csv
+    wildcards: design=pool1_termR, run=003
+    resources: tmpdir=/scratch/simsjn/20495981
+
+Terminating processes on user request, this might take some time.
+Complete log: .snakemake/log/2025-04-21T214437.732161.snakemake.log

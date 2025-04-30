@@ -1,0 +1,1 @@
+/mnt/net/software/lab/ms_barcoding/packages/postdoc/scripts/ngs_app.sh stats results/pTL12.37.matched.csv > stats.csv

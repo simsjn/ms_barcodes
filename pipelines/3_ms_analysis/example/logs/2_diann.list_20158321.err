@@ -1,0 +1,9 @@
++ apptainer run /net/software/lab/ms_barcoding/apptainers/diann-2.0.sif /net/software/lab/ms_barcoding/DIA-NN/diann-2.0/diann-linux --cfg diann/diann_speclib_config.cfg
+INFO:    squashfs image was compressed with lz4, if it failed to run, please contact image's author
+INFO:    squashfs image was compressed with lz4, if it failed to run, please contact image's author
+INFO:    underlay of /etc/localtime required more than 50 (79) bind mounts
++ mv report-lib.log.txt report-lib.predicted.speclib diann/
++ apptainer run /net/software/lab/ms_barcoding/apptainers/diann-2.0.sif /net/software/lab/ms_barcoding/DIA-NN/diann-2.0/diann-linux --cfg diann/diann_config.cfg
+INFO:    squashfs image was compressed with lz4, if it failed to run, please contact image's author
+INFO:    squashfs image was compressed with lz4, if it failed to run, please contact image's author
+INFO:    underlay of /etc/localtime required more than 50 (79) bind mounts

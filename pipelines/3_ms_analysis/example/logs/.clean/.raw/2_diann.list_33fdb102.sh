@@ -1,0 +1,1 @@
+apptainer run /net/software/lab/ms_barcoding/apptainers/diann-2.0.sif /net/software/lab/ms_barcoding/DIA-NN/diann-2.0/diann-linux --cfg diann/diann_speclib_config.cfg ; mv report-lib* diann/ ; apptainer run /net/software/lab/ms_barcoding/apptainers/diann-2.0.sif /net/software/lab/ms_barcoding/DIA-NN/diann-2.0/diann-linux --cfg diann/diann_config.cfg

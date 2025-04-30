@@ -1,0 +1,25 @@
+solutions 1
+repeat 8
+LOGFILE "acbb56c474e82b55c1fd7dacc.dwo"
+pattern
+  BamHI GGATCC
+  NdeI CATATG
+  XhoI CTCGAG
+  NheI GCTAGC
+  BsaI GGTCTC
+  BsaI GAGACC
+  BsmBI CGTCTC
+  BsmBI GAGACG
+  PolyA AAAAAAAA
+  PolyG GGGGG
+  PolyT TTTTTTTT
+  PolyC CCCCCCCC
+  Aarl  CACCTGC
+  EcoRI GAATTC
+//
+                      
+codon E. coli
+
+protein
+GLLGGGDGGRRLRVDVLENRLLTLELAGRREEMEELLEEEAERTPELTLEALRRVLERGLADEETREILRRRIEEIERRL
+//

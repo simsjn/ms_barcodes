@@ -1,0 +1,55 @@
+With a protein fasta file of a library of proteins, here's how assign barcodes and set up reverse translations with minimal DNA sequence homology (to prevent chimera formation during PCR):
+NOTE: you can always run $chip_app 0_setup to refresh the folder without deleting any items.
+
+0. setup variables and run directory (with or without google drive api)
+chip_app='/path/to/ms_barcoding/packages/postdoc/scripts/chip_app.sh'
+mkdir chip_order 
+cd chip_order
+cp /path/to/ms_barcoding/pipelines/1_chip_ordering/config.yaml .
+#MODIFY /path/to/ms_barcoding/pipelines/1_chip_ordering/config.yaml with barcode library information. See /path/to/ms_barcoding/packages/1_chip_ordering/example/config.yaml for details.
+#NOTE if you don't want to use or setup google drive, you can modify /path/to/ms_barcoding/pipelines/1_chip_ordering/config_no_google_drive.yaml. Supplementary files can be found in 1_chip_ordering/no_google_drive_sample_files/
+
+
+1. inspect chip_app options with (otpional):
+$chip_app
+
+
+2. copy fasta sequences into input/ and setup up pipeline:
+mkdir input/
+cp /path/to/protein_seqs.fa input/
+$chip_app 0_setup
+
+
+3. setup reverse translations of protein fasta file (can also provide them in input/reverse_translations as a fasta file):
+$chip_app setup_reverse_translations
+
+
+4. run reverse translation commands (first commmand generates jobs, and second command uses slurm to submit):
+cd process/DNAworks/ ; python2 /path/to/ms_barcoding/packages/rtRosetta/1_reverse_translate.py -seq_list DNA_input.list -organism ecoli; cd ../../
+cd /path/to/ms_barcoding/pipelines/1_chip_ordering/example/process/DNAworks && sh /path/to/ms_barcoding/pipelines/1_chip_ordering/example/process/DNAworks/submition_commands.list
+
+
+5. collect your reverse translations once the run from 4. has finished:
+$chip_app collect_reverse_translations
+OR
+$chip_app 0_setup
+
+
+6. filter your barcode library
+$chip_app 1_barcodes
+
+
+7. assign barcodes to protein sequences.
+$chip_app 2_assemble
+
+
+8. if your sequences are too long to be chip encodable (>70aa), generate orthogonal overlap dna sequences to stitch them together with PCR. Otherwise skip this step. 
+$chip_app 3_overlap
+/net/software/lab/ms_barcoding/packages/s/app.sh submit process/overlap/overlap_commands.list --cpus=10 --memory=10g --name=overlap_cages_T_0
+
+9. export your final oligos as a text file:
+$chip_app 4_export
+
+
+10. Upload your oligos wherever. They can be found in 
+

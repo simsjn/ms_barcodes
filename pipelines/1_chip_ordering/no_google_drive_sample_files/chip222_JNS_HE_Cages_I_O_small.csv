@@ -1,0 +1,3 @@
+library,description,vector,outer_adapter,sources,layout,barcode_set,barcodes_per_design,assembly_parts,organism,length_cap,num_designs,num_oligos,num_barcoded_designs
+cages_T_0,HE_cages_T_subpool_0,pT29,ms_barcoding_utility_BsaI_07,cages_T_subpool_0_80aa.fa,cterm_barcoded,cterm_JNS,7,2,e_coli,0,608,4864,4256
+cages_T_0,HE_cages_T_subpool_1,pT29,ms_barcoding_utility_BsaI_07,cages_T_subpool_1_80aa.fa,cterm_barcoded,cterm_JNS,7,2,e_coli,0,608,4864,4256

@@ -1,0 +1,28 @@
+Building DAG of jobs...
+Using shell: /usr/bin/bash
+Provided cores: 1 (use --cores to define parallelism)
+Rules claiming more threads will be scaled down.
+Provided resources: gpu_mem_tenths=6
+Job stats:
+job                         count
+------------------------  -------
+all                             1
+complete_ms1_resolution         1
+filter_by_ms1_resolution       20
+predict_prosit                 35
+total                          57
+
+Select jobs to execute...
+
+[Thu Apr 24 12:02:51 2025]
+rule predict_prosit:
+    input: process/JNS_pool1_termR_000_830.27.peptides.csv, process/JNS_pool1_termR_001_830.27.peptides.csv, process/JNS_pool1_termR_002_830.27.peptides.csv, process/JNS_pool1_termR_003_830.27.peptides.csv, process/JNS_pool1_termR_004_830.27.peptides.csv, process/JNS_pool1_termR_005_830.27.peptides.csv, process/JNS_pool1_termR_006_830.27.peptides.csv, process/JNS_pool1_termR_007_830.27.peptides.csv, process/JNS_pool1_termR_008_830.27.peptides.csv, process/JNS_pool1_termR_009_830.27.peptides.csv
+    output: process/JNS_pool1_termR_iRT_-5.0_mz_830.27.precursors.csv, process/JNS_pool1_termR_iRT_3.0_mz_830.27.precursors.csv, process/JNS_pool1_termR_iRT_11.0_mz_830.27.precursors.csv, process/JNS_pool1_termR_iRT_19.0_mz_830.27.precursors.csv, process/JNS_pool1_termR_iRT_27.0_mz_830.27.precursors.csv, process/JNS_pool1_termR_iRT_35.0_mz_830.27.precursors.csv, process/JNS_pool1_termR_iRT_43.0_mz_830.27.precursors.csv, process/JNS_pool1_termR_iRT_51.0_mz_830.27.precursors.csv, process/JNS_pool1_termR_iRT_59.0_mz_830.27.precursors.csv, process/JNS_pool1_termR_iRT_67.0_mz_830.27.precursors.csv, process/JNS_pool1_termR_iRT_75.0_mz_830.27.precursors.csv, process/JNS_pool1_termR_iRT_83.0_mz_830.27.precursors.csv, process/JNS_pool1_termR_iRT_91.0_mz_830.27.precursors.csv, process/JNS_pool1_termR_iRT_99.0_mz_830.27.precursors.csv, process/JNS_pool1_termR_iRT_107.0_mz_830.27.precursors.csv, process/JNS_pool1_termR_iRT_115.0_mz_830.27.precursors.csv, process/JNS_pool1_termR_iRT_123.0_mz_830.27.precursors.csv, process/JNS_pool1_termR_iRT_131.0_mz_830.27.precursors.csv, process/JNS_pool1_termR_iRT_139.0_mz_830.27.precursors.csv, process/JNS_pool1_termR_iRT_147.0_mz_830.27.precursors.csv
+    jobid: 46
+    reason: Missing output files: process/JNS_pool1_termR_iRT_91.0_mz_830.27.precursors.csv, process/JNS_pool1_termR_iRT_131.0_mz_830.27.precursors.csv, process/JNS_pool1_termR_iRT_-5.0_mz_830.27.precursors.csv, process/JNS_pool1_termR_iRT_19.0_mz_830.27.precursors.csv, process/JNS_pool1_termR_iRT_139.0_mz_830.27.precursors.csv, process/JNS_pool1_termR_iRT_115.0_mz_830.27.precursors.csv, process/JNS_pool1_termR_iRT_107.0_mz_830.27.precursors.csv, process/JNS_pool1_termR_iRT_51.0_mz_830.27.precursors.csv, process/JNS_pool1_termR_iRT_27.0_mz_830.27.precursors.csv, process/JNS_pool1_termR_iRT_123.0_mz_830.27.precursors.csv, process/JNS_pool1_termR_iRT_43.0_mz_830.27.precursors.csv, process/JNS_pool1_termR_iRT_59.0_mz_830.27.precursors.csv, process/JNS_pool1_termR_iRT_99.0_mz_830.27.precursors.csv, process/JNS_pool1_termR_iRT_83.0_mz_830.27.precursors.csv, process/JNS_pool1_termR_iRT_75.0_mz_830.27.precursors.csv, process/JNS_pool1_termR_iRT_3.0_mz_830.27.precursors.csv, process/JNS_pool1_termR_iRT_147.0_mz_830.27.precursors.csv, process/JNS_pool1_termR_iRT_67.0_mz_830.27.precursors.csv, process/JNS_pool1_termR_iRT_35.0_mz_830.27.precursors.csv, process/JNS_pool1_termR_iRT_11.0_mz_830.27.precursors.csv
+    wildcards: design=JNS_pool1_termR, bin_mz=830.27
+    resources: tmpdir=/scratch/simsjn/20785419, gpu_mem_tenths=1
+
+Shutting down, this might take some time.
+Exiting because a job execution failed. Look above for error message
+Complete log: .snakemake/log/2025-04-24T120250.750799.snakemake.log

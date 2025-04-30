@@ -1,0 +1,3 @@
+                            file    library  pool  oligo_kind                 outer_adapter inner_adapter  count  min_length  max_length
+ output/oligos_cages_T_0_0_A.txt  cages_T_0     0  assembly_A  ms_barcoding_utility_BsaI_07      jason_01   1173         199         203
+ output/oligos_cages_T_0_0_B.txt  cages_T_0     0  assembly_B  ms_barcoding_utility_BsaI_07      jason_01   8204         201         205

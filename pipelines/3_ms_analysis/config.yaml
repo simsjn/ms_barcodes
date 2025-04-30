@@ -1,0 +1,17 @@
+samples:
+  gate: >-
+    date == "" #date string e.g. "2024-04-06"
+    & sample == [] #comma separated list of strings e.g. ['MS_1405', 'MS_1406'] 
+    & sample != []
+
+designs:
+  table: /path/to/designs_table.csv #path to a designs table e.g. /home/simsjn/flycodes/16_ca_induced/1_20250220_new/1_make_chip/designs_with_barcode_info.csv
+    #gate: source == ["BH_IL6R_variants", "CD98_binders", "TS_variants"]
+
+convert_raw:
+  flags: [
+    # '--noPeakPicking'
+    ]
+
+process_with_diann:
+

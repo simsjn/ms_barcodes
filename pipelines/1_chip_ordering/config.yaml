@@ -1,0 +1,64 @@
+fetch:
+  layout_table: 
+    source: 'drive:chipmunk/chip222_JNS_HE_Cages_T'
+    skiprows: 2
+  adapter_table:
+    source: 'drive:chipmunk/adapters'
+      #gate: 'kind == "outer"'
+    
+layout:
+  cterm_barcoded: [design, linker, K, barcode, spacer]
+  parts:
+    spacer: 
+      aa: GSSGSGSSGSGSSGSGSSG
+      reverse_translation: random
+      expand_from: left
+    linker:
+      aa: GSSGS
+      reverse_translation: random
+    triple_stop:
+      dna: 'TAATGATAA'
+    R:
+      aa: R
+      reverse_translation: max
+    K:
+      aa: K
+      reverse_translation: max
+
+barcodes:
+  - name: cterm_JNS
+    terminus: 'C'
+    source:
+      - ../../../barcode_libraries/barcodes_to_be_preassigned/C_terminal_barcode_library_2.csv
+    gate: "400 < mz < 1000 \
+           & 3 <= usable_ion_count \
+           & -10 < iRT < 115 \
+           "
+    mz_resolution: 900000
+    iRT_separation: 6.5
+dna_design:
+  oligo_length: [300, 300]
+  restriction_sites:
+    - GGTCTC
+
+reverse_translation:
+  method: DNAworks
+
+assembly:
+  max_per_pool: 8000
+  oligo_overlap_opt: 
+  Tm: 
+
+validate:
+    cloning:
+        vector: input/vectors/
+        # [restriction sites] inferred
+        upstream:
+        downstream:
+        method: BsaI golden gate
+    barcodes:
+        mz_resolution:
+        iRT_resolution:
+
+constants:
+    

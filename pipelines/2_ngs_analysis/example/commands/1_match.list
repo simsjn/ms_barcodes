@@ -1,0 +1,1 @@
+/mnt/net/software/lab/ms_barcoding/packages/postdoc/scripts/ngs_app.sh match pTL12.37 --min_counts=2 --include_barcodes > results/pTL12.37.matched.csv

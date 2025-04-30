@@ -1,0 +1,13 @@
+With a protein fasta file of a library of proteins, here's how assign barcodes and set up reverse translations with minimal DNA sequence homology (to prevent chimera formation during PCR):
+NOTE: you can always run $chip_app 0_setup to refresh the folder without deleting any items.
+
+0. setup variables and run directory (with or without google drive api)
+chip_app='/path/to/ms_barcoding/packages/postdoc/scripts/chip_app.sh'
+mkdir chip_order 
+cd chip_order
+cp /path/to/ms_barcoding/pipelines/1_chip_ordering/config.yaml .
+#MODIFY /path/to/ms_barcoding/pipelines/1_chip_ordering/config.yaml with barcode library information. See /path/to/ms_barcoding/packages/1_chip_ordering/example/config.yaml for details.
+#NOTE if you don't want to use or setup google drive, you can modify /path/to/ms_barcoding/pipelines/1_chip_ordering/config_no_google_drive.yaml. Supplementary files can be found in 1_chip_ordering/no_google_drive_sample_files/
+
+
+everything else is the same as ../example/, but I didn't run it in this folder so as not to have too many duplicate files. 

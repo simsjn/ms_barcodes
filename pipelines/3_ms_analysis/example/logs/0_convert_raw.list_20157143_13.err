@@ -1,0 +1,3 @@
++ apptainer exec /net/software/lab/ms_barcoding/apptainers/ms_barcoding.sif micromamba run /opt/micromamba/envs/ms_barcoding/bin/thermorawfileparser -o centroid/ -i input/MS_1456.raw
+INFO:    squashfs image was compressed with lz4, if it failed to run, please contact image's author
+INFO:    squashfs image was compressed with lz4, if it failed to run, please contact image's author

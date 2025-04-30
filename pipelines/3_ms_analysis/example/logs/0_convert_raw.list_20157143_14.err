@@ -1,0 +1,6 @@
++ apptainer exec /net/software/lab/ms_barcoding/apptainers/ms_barcoding.sif micromamba run /opt/micromamba/envs/ms_barcoding/bin/thermorawfileparser -o centroid/ -i input/MS_1457.raw
+INFO:    squashfs image was compressed with lz4, if it failed to run, please contact image's author
+INFO:    squashfs image was compressed with lz4, if it failed to run, please contact image's author
+error    libmamba Could not set lock (Resource temporarily unavailable)
+warning  libmamba Cannot lock '/home/simsjn/.cache/mamba/proc'
+    Waiting for other mamba process to finish

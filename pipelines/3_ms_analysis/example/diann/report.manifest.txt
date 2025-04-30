@@ -1,0 +1,7 @@
+{"Library in .speclib format for Skyline":"diann/report-lib.parquet.skyline.speclib"}
+{"Main .parquet report":"diann/report.parquet"}
+{"Matrix of precursor quantities":"diann/report.pr_matrix.tsv"}
+{"Matrix of QuantUMS/MaxLFQ protein group quantities":"diann/report.pg_matrix.tsv"}
+{"Matrix of QuantUMS/MaxLFQ gene group quantities":"diann/report.gg_matrix.tsv"}
+{"Matrix of QuantUMS/MaxLFQ gene quantities calculated with proteotypic peptides":"diann/report.unique_genes_matrix.tsv"}
+{"Protein description":"diann/report.protein_description.tsv"}

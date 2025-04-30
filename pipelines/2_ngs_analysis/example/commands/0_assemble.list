@@ -1,0 +1,1 @@
+/home/simsjn/pear_test/pear-0.9.11-linux-x86_64/bin/pear -f fastq/641516_S1_L001_R1_001.fastq.gz -r fastq/641516_S1_L001_R2_001.fastq.gz -o assembled/pTL12.37

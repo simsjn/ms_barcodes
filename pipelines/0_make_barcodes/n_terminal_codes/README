@@ -1,0 +1,3 @@
+this script is to make n-terminal barcodes:
+
+apptainer exec path/to/ms_barcoding/apptainers/ms_barcoding.sif bash -c "micromamba run -n ms_barcoding ./run.sh run_101"

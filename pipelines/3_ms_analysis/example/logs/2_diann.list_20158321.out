@@ -1,0 +1,1011 @@
+
+DIA-NN 2.0 Academia  (Data-Independent Acquisition by Neural Networks)
+Compiled on Jan 28 2025 05:36:10
+Current date and time: Sun Apr 20 21:51:12 2025
+Logical CPU cores: 64
+Thread number set to 16
+In silico digest will involve cuts at K*,R*
+Maximum number of missed cleavages set to 0
+DIA-NN will carry out FASTA digest for in silico lib generation
+Min peptide length set to 7
+Max peptide length set to 14
+Min precursor m/z set to 450
+Max precursor m/z set to 1000
+Min precursor charge set to 2
+Max precursor charge set to 2
+Cysteine carbamidomethylation enabled as a fixed modification
+A spectral library will be generated
+Library precursors will be reannotated using the FASTA database
+Deep learning will be used to generate a new in silico spectral library from peptides provided
+
+0 files will be processed
+[0:00] Loading FASTA UNIPROT_barcodes_by_design.fa
+[0:00] Processing FASTA
+[0:00] Assembling elution groups
+[0:00] 8309 precursors generated
+[0:00] Gene names missing for some isoforms
+[0:00] Library contains 1187 proteins, and 0 genes
+[0:00] Encoding peptides for spectra and RTs prediction
+[0:00] Predicting spectra and IMs
+# generated:
+5219
+[0:03] Predicting RTs
+# generated:
+5219
+[0:04] Decoding predicted spectra and IMs
+[0:04] Decoding RTs
+[0:04] Saving the library to report-lib.predicted.speclib
+[0:04] Initialising library
+[0:04] Library RAM: 0MB (core), 1MB (fragments), 0MB (names), 0MB (protein_ids), 0MB (proteins)
+Finished
+
+
+How to cite:
+using DIA-NN: Demichev et al, Nature Methods, 2020, https://www.nature.com/articles/s41592-019-0638-x
+analysing Scanning SWATH: Messner et al, Nature Biotechnology, 2021, https://www.nature.com/articles/s41587-021-00860-4
+analysing PTMs: Steger et al, Nature Communications, 2021, https://www.nature.com/articles/s41467-021-25454-1
+analysing dia-PASEF: Demichev et al, Nature Communications, 2022, https://www.nature.com/articles/s41467-022-31492-0
+analysing Slice-PASEF: Szyrwiel et al, biorxiv, 2022, https://doi.org/10.1101/2022.10.31.514544
+plexDIA / multiplexed DIA: Derks et al, Nature Biotechnology, 2023, https://www.nature.com/articles/s41587-022-01389-w
+CysQuant: Huang et al, Redox Biology, 2023, https://doi.org/10.1016/j.redox.2023.102908
+using QuantUMS: Kistner at al, biorxiv, 2023, https://doi.org/10.1101/2023.06.20.545604
+[0:04] Log saved to report-lib.log.txt
+
+DIA-NN 2.0 Academia  (Data-Independent Acquisition by Neural Networks)
+Compiled on Jan 28 2025 05:36:10
+Current date and time: Sun Apr 20 21:51:18 2025
+Logical CPU cores: 64
+Thread number set to 16
+Output will be filtered at 0.01 FDR
+Precursor/protein x samples expression level matrices will be saved along with the main report
+Min fragment m/z set to 200
+Max fragment m/z set to 2000
+In silico digest will involve cuts at K*,R*
+Maximum number of missed cleavages set to 0
+Min peptide length set to 7
+Max peptide length set to 14
+Min precursor m/z set to 450
+Max precursor m/z set to 1000
+Min precursor charge set to 2
+Max precursor charge set to 2
+Cysteine carbamidomethylation enabled as a fixed modification
+MBR enabled; .quant files will only be saved to disk during the first pass
+Heuristic protein grouping will be used, to reduce the number of protein groups obtained; this mode is recommended for benchmarking protein ID numbers, GO/pathway and system-scale analyses
+When generating an empirical library, empirical spectra will be added to it only if they are high quality
+Implicit protein grouping: protein names; this determines which peptides are considered 'proteotypic' and thus affects protein FDR calculation
+DIA-NN will automatically optimise the mass accuracy for the first run of the experiment, use this mode for preliminary analyses only
+
+26 files will be processed
+[0:00] Loading spectral library diann/report-lib.predicted.speclib
+[0:00] Library annotated with sequence database(s): UNIPROT_barcodes_by_design.fa
+[0:00] Spectral library loaded: 1187 protein isoforms, 1187 protein groups and 8309 precursors in 8309 elution groups.
+[0:00] Loading protein annotations from FASTA UNIPROT_barcodes_by_design.fa
+[0:00] Annotating library proteins with information from the FASTA database
+[0:00] Gene names missing for some isoforms
+[0:00] Library contains 1187 proteins, and 0 genes
+[0:00] Initialising library
+
+First pass: generating a spectral library from DIA data
+
+[0:00] File #1/26
+[0:00] Loading run centroid/MS_1459.mzML
+[0:23] Pre-processing...
+[0:25] 2806 MS1 and 171110 MS2 scans in 2806 (inferred) and 936 (encoded) cycles, 8309 precursors in range
+[0:25] Calibrating with mass accuracies 30 (MS1), 20 (MS2)
+[0:30] RT window set to 3.11501
+[0:30] Peak width: 5.58
+[0:30] Scan window radius set to 12
+[0:30] Recommended MS1 mass accuracy setting: 11 ppm
+[0:38] Optimised mass accuracy: 8 ppm
+[0:41] Main search
+[0:43] Removing low confidence identifications
+[0:45] Removing interfering precursors
+[0:45] Training neural networks on 7869 target and 4187 decoy PSMs
+[0:59] Number of IDs at 0.01 FDR: 7344
+[0:59] Calculating protein q-values
+[0:59] Number of proteins identified at 1% FDR: 1187 (precursor-level), 1187 (protein-level) (inference performed using proteotypic peptides only)
+[0:59] Quantification
+[1:00] Quantification information saved to centroid/MS_1459.mzML.quant
+
+[1:00] File #2/26
+[1:00] Loading run centroid/MS_1468.mzML
+[1:21] Pre-processing...
+[1:22] 2798 MS1 and 170671 MS2 scans in 2798 (inferred) and 933 (encoded) cycles, 8309 precursors in range
+[1:22] Calibrating with mass accuracies 30 (MS1), 9 (MS2)
+[1:28] RT window set to 3.19821
+[1:28] Recommended MS1 mass accuracy setting: 8 ppm
+[1:31] Main search
+[1:33] Removing low confidence identifications
+[1:35] Removing interfering precursors
+[1:35] Training neural networks on 7956 target and 4289 decoy PSMs
+[1:50] Number of IDs at 0.01 FDR: 7604
+[1:50] Calculating protein q-values
+[1:50] Number of proteins identified at 1% FDR: 1187 (precursor-level), 1187 (protein-level) (inference performed using proteotypic peptides only)
+[1:50] Quantification
+[1:51] Quantification information saved to centroid/MS_1468.mzML.quant
+
+[1:51] File #3/26
+[1:51] Loading run centroid/MS_1445.mzML
+[2:11] Pre-processing...
+[2:12] 2794 MS1 and 170398 MS2 scans in 2794 (inferred) and 932 (encoded) cycles, 8309 precursors in range
+[2:12] Calibrating with mass accuracies 30 (MS1), 10 (MS2)
+[2:17] RT window set to 2.90981
+[2:17] Recommended MS1 mass accuracy setting: 11 ppm
+[2:20] Main search
+[2:21] Removing low confidence identifications
+[2:23] Removing interfering precursors
+[2:23] Training neural networks on 7532 target and 2443 decoy PSMs
+[2:37] Number of IDs at 0.01 FDR: 7163
+[2:37] Calculating protein q-values
+[2:37] Number of proteins identified at 1% FDR: 1187 (precursor-level), 1187 (protein-level) (inference performed using proteotypic peptides only)
+[2:37] Quantification
+[2:37] Quantification information saved to centroid/MS_1445.mzML.quant
+
+[2:37] File #4/26
+[2:37] Loading run centroid/MS_1451.mzML
+[2:59] Pre-processing...
+[3:00] 2797 MS1 and 170589 MS2 scans in 2797 (inferred) and 933 (encoded) cycles, 8309 precursors in range
+[3:00] Calibrating with mass accuracies 30 (MS1), 9 (MS2)
+[3:05] RT window set to 2.94256
+[3:05] Recommended MS1 mass accuracy setting: 10 ppm
+[3:08] Main search
+[3:10] Removing low confidence identifications
+[3:12] Removing interfering precursors
+[3:12] Training neural networks on 7679 target and 2904 decoy PSMs
+[3:26] Number of IDs at 0.01 FDR: 7252
+[3:26] Calculating protein q-values
+[3:26] Number of proteins identified at 1% FDR: 1187 (precursor-level), 1187 (protein-level) (inference performed using proteotypic peptides only)
+[3:26] Quantification
+[3:27] Quantification information saved to centroid/MS_1451.mzML.quant
+
+[3:27] File #5/26
+[3:27] Loading run centroid/MS_1460.mzML
+[3:49] Pre-processing...
+[3:50] 2807 MS1 and 171175 MS2 scans in 2807 (inferred) and 936 (encoded) cycles, 8309 precursors in range
+[3:50] Calibrating with mass accuracies 30 (MS1), 9 (MS2)
+[3:55] RT window set to 3.11809
+[3:56] Recommended MS1 mass accuracy setting: 10 ppm
+[3:59] Main search
+[4:01] Removing low confidence identifications
+[4:03] Removing interfering precursors
+[4:03] Training neural networks on 7873 target and 4425 decoy PSMs
+[4:18] Number of IDs at 0.01 FDR: 7345
+[4:18] Calculating protein q-values
+[4:18] Number of proteins identified at 1% FDR: 1186 (precursor-level), 1186 (protein-level) (inference performed using proteotypic peptides only)
+[4:18] Quantification
+[4:18] Quantification information saved to centroid/MS_1460.mzML.quant
+
+[4:18] File #6/26
+[4:18] Loading run centroid/MS_1449.mzML
+[4:40] Pre-processing...
+[4:41] 2798 MS1 and 170631 MS2 scans in 2798 (inferred) and 933 (encoded) cycles, 8309 precursors in range
+[4:41] Calibrating with mass accuracies 30 (MS1), 9 (MS2)
+[4:46] RT window set to 2.96274
+[4:47] Recommended MS1 mass accuracy setting: 11 ppm
+[4:50] Main search
+[4:51] Removing low confidence identifications
+[4:53] Removing interfering precursors
+[4:53] Training neural networks on 7660 target and 2914 decoy PSMs
+[5:08] Number of IDs at 0.01 FDR: 7262
+[5:08] Calculating protein q-values
+[5:08] Number of proteins identified at 1% FDR: 1187 (precursor-level), 1186 (protein-level) (inference performed using proteotypic peptides only)
+[5:08] Quantification
+[5:09] Quantification information saved to centroid/MS_1449.mzML.quant
+
+[5:09] File #7/26
+[5:09] Loading run centroid/MS_1464.mzML
+[5:31] Pre-processing...
+[5:33] 2803 MS1 and 170922 MS2 scans in 2802 (inferred) and 934 (encoded) cycles, 8309 precursors in range
+[5:33] Calibrating with mass accuracies 30 (MS1), 9 (MS2)
+[5:38] RT window set to 3.22379
+[5:38] Recommended MS1 mass accuracy setting: 8 ppm
+[5:42] Main search
+[5:43] Removing low confidence identifications
+[5:46] Removing interfering precursors
+[5:46] Training neural networks on 7943 target and 4498 decoy PSMs
+[6:00] Number of IDs at 0.01 FDR: 7559
+[6:00] Calculating protein q-values
+[6:00] Number of proteins identified at 1% FDR: 1187 (precursor-level), 1187 (protein-level) (inference performed using proteotypic peptides only)
+[6:00] Quantification
+[6:00] Quantification information saved to centroid/MS_1464.mzML.quant
+
+[6:00] File #8/26
+[6:00] Loading run centroid/MS_1455.mzML
+[6:20] Pre-processing...
+[6:21] 2796 MS1 and 170509 MS2 scans in 2796 (inferred) and 932 (encoded) cycles, 8309 precursors in range
+[6:21] Calibrating with mass accuracies 30 (MS1), 9 (MS2)
+[6:26] RT window set to 3.03104
+[6:26] Recommended MS1 mass accuracy setting: 12 ppm
+[6:29] Main search
+[6:30] Removing low confidence identifications
+[6:32] Removing interfering precursors
+[6:32] Training neural networks on 7683 target and 3103 decoy PSMs
+[6:47] Number of IDs at 0.01 FDR: 7194
+[6:47] Calculating protein q-values
+[6:47] Number of proteins identified at 1% FDR: 1186 (precursor-level), 1187 (protein-level) (inference performed using proteotypic peptides only)
+[6:47] Quantification
+[6:48] Quantification information saved to centroid/MS_1455.mzML.quant
+
+[6:48] File #9/26
+[6:48] Loading run centroid/MS_1450.mzML
+[7:07] Pre-processing...
+[7:09] 2798 MS1 and 170635 MS2 scans in 2798 (inferred) and 933 (encoded) cycles, 8309 precursors in range
+[7:09] Calibrating with mass accuracies 30 (MS1), 9 (MS2)
+[7:14] RT window set to 2.98086
+[7:14] Recommended MS1 mass accuracy setting: 10 ppm
+[7:16] Main search
+[7:18] Removing low confidence identifications
+[7:20] Removing interfering precursors
+[7:20] Training neural networks on 7667 target and 2853 decoy PSMs
+[7:34] Number of IDs at 0.01 FDR: 7283
+[7:34] Calculating protein q-values
+[7:34] Number of proteins identified at 1% FDR: 1186 (precursor-level), 1186 (protein-level) (inference performed using proteotypic peptides only)
+[7:34] Quantification
+[7:35] Quantification information saved to centroid/MS_1450.mzML.quant
+
+[7:35] File #10/26
+[7:35] Loading run centroid/MS_1461.mzML
+[7:58] Pre-processing...
+[8:00] 2806 MS1 and 171130 MS2 scans in 2806 (inferred) and 936 (encoded) cycles, 8309 precursors in range
+[8:00] Calibrating with mass accuracies 30 (MS1), 9 (MS2)
+[8:05] RT window set to 3.14009
+[8:06] Recommended MS1 mass accuracy setting: 10 ppm
+[8:09] Main search
+[8:11] Removing low confidence identifications
+[8:13] Removing interfering precursors
+[8:13] Training neural networks on 7848 target and 4425 decoy PSMs
+[8:28] Number of IDs at 0.01 FDR: 7371
+[8:28] Calculating protein q-values
+[8:28] Number of proteins identified at 1% FDR: 1187 (precursor-level), 1187 (protein-level) (inference performed using proteotypic peptides only)
+[8:28] Quantification
+[8:28] Quantification information saved to centroid/MS_1461.mzML.quant
+
+[8:28] File #11/26
+[8:28] Loading run centroid/MS_1448.mzML
+[8:49] Pre-processing...
+[8:50] 2797 MS1 and 170607 MS2 scans in 2797 (inferred) and 933 (encoded) cycles, 8309 precursors in range
+[8:50] Calibrating with mass accuracies 30 (MS1), 9 (MS2)
+[8:54] RT window set to 2.93773
+[8:55] Recommended MS1 mass accuracy setting: 11 ppm
+[8:57] Main search
+[8:59] Removing low confidence identifications
+[9:01] Removing interfering precursors
+[9:01] Training neural networks on 7656 target and 2768 decoy PSMs
+[9:14] Number of IDs at 0.01 FDR: 7236
+[9:15] Calculating protein q-values
+[9:15] Number of proteins identified at 1% FDR: 1187 (precursor-level), 1186 (protein-level) (inference performed using proteotypic peptides only)
+[9:15] Quantification
+[9:15] Quantification information saved to centroid/MS_1448.mzML.quant
+
+[9:15] File #12/26
+[9:15] Loading run centroid/MS_1465.mzML
+[9:37] Pre-processing...
+[9:39] 2799 MS1 and 170729 MS2 scans in 2799 (inferred) and 933 (encoded) cycles, 8309 precursors in range
+[9:39] Calibrating with mass accuracies 30 (MS1), 8 (MS2)
+[9:44] RT window set to 3.23467
+[9:44] Recommended MS1 mass accuracy setting: 8 ppm
+[9:48] Main search
+[9:50] Removing low confidence identifications
+[9:52] Removing interfering precursors
+[9:52] Training neural networks on 7916 target and 4230 decoy PSMs
+[10:06] Number of IDs at 0.01 FDR: 7521
+[10:06] Calculating protein q-values
+[10:06] Number of proteins identified at 1% FDR: 1187 (precursor-level), 1187 (protein-level) (inference performed using proteotypic peptides only)
+[10:06] Quantification
+[10:07] Quantification information saved to centroid/MS_1465.mzML.quant
+
+[10:07] File #13/26
+[10:07] Loading run centroid/MS_1454.mzML
+[10:28] Pre-processing...
+[10:30] 2797 MS1 and 170595 MS2 scans in 2797 (inferred) and 933 (encoded) cycles, 8309 precursors in range
+[10:30] Calibrating with mass accuracies 30 (MS1), 9 (MS2)
+[10:34] RT window set to 3.06098
+[10:35] Recommended MS1 mass accuracy setting: 12 ppm
+[10:37] Main search
+[10:39] Removing low confidence identifications
+[10:41] Removing interfering precursors
+[10:41] Training neural networks on 7591 target and 2958 decoy PSMs
+[10:54] Number of IDs at 0.01 FDR: 7089
+[10:54] Calculating protein q-values
+[10:54] Number of proteins identified at 1% FDR: 1186 (precursor-level), 1186 (protein-level) (inference performed using proteotypic peptides only)
+[10:54] Quantification
+[10:55] Quantification information saved to centroid/MS_1454.mzML.quant
+
+[10:55] File #14/26
+[10:55] Loading run centroid/MS_1458.mzML
+[11:17] Pre-processing...
+[11:18] 2800 MS1 and 170786 MS2 scans in 2800 (inferred) and 934 (encoded) cycles, 8309 precursors in range
+[11:18] Calibrating with mass accuracies 30 (MS1), 8 (MS2)
+[11:24] RT window set to 3.05026
+[11:24] Recommended MS1 mass accuracy setting: 11 ppm
+[11:27] Main search
+[11:29] Removing low confidence identifications
+[11:31] Removing interfering precursors
+[11:31] Training neural networks on 7813 target and 3884 decoy PSMs
+[11:45] Number of IDs at 0.01 FDR: 7319
+[11:45] Calculating protein q-values
+[11:45] Number of proteins identified at 1% FDR: 1187 (precursor-level), 1186 (protein-level) (inference performed using proteotypic peptides only)
+[11:45] Quantification
+[11:46] Quantification information saved to centroid/MS_1458.mzML.quant
+
+[11:46] File #15/26
+[11:46] Loading run centroid/MS_1469.mzML
+[12:10] Pre-processing...
+[12:12] 2813 MS1 and 171590 MS2 scans in 2813 (inferred) and 938 (encoded) cycles, 8309 precursors in range
+[12:12] Calibrating with mass accuracies 30 (MS1), 10 (MS2)
+[12:19] RT window set to 3.25186
+[12:19] Recommended MS1 mass accuracy setting: 13 ppm
+[12:23] Main search
+[12:25] Removing low confidence identifications
+[12:27] Removing interfering precursors
+[12:27] Training neural networks on 7632 target and 4969 decoy PSMs
+[12:42] Number of IDs at 0.01 FDR: 6735
+[12:42] Calculating protein q-values
+[12:42] Number of proteins identified at 1% FDR: 1185 (precursor-level), 1186 (protein-level) (inference performed using proteotypic peptides only)
+[12:42] Quantification
+[12:43] Quantification information saved to centroid/MS_1469.mzML.quant
+
+[12:43] File #16/26
+[12:43] Loading run centroid/MS_1444.mzML
+[13:03] Pre-processing...
+[13:04] 2788 MS1 and 170058 MS2 scans in 2788 (inferred) and 930 (encoded) cycles, 8309 precursors in range
+[13:04] Calibrating with mass accuracies 30 (MS1), 10 (MS2)
+[13:08] RT window set to 2.68775
+[13:08] Recommended MS1 mass accuracy setting: 14 ppm
+[13:11] Main search
+[13:12] Removing low confidence identifications
+[13:14] Removing interfering precursors
+[13:14] Training neural networks on 7061 target and 2069 decoy PSMs
+[13:27] Number of IDs at 0.01 FDR: 6526
+[13:27] Calculating protein q-values
+[13:27] Number of proteins identified at 1% FDR: 1171 (precursor-level), 1161 (protein-level) (inference performed using proteotypic peptides only)
+[13:27] Quantification
+[13:27] Quantification information saved to centroid/MS_1444.mzML.quant
+
+[13:27] File #17/26
+[13:27] Loading run centroid/MS_1452.mzML
+[13:48] Pre-processing...
+[13:49] 2801 MS1 and 170821 MS2 scans in 2801 (inferred) and 934 (encoded) cycles, 8309 precursors in range
+[13:49] Calibrating with mass accuracies 30 (MS1), 9 (MS2)
+[13:54] RT window set to 3.04322
+[13:55] Recommended MS1 mass accuracy setting: 13 ppm
+[13:57] Main search
+[13:59] Removing low confidence identifications
+[14:01] Removing interfering precursors
+[14:01] Training neural networks on 7597 target and 2882 decoy PSMs
+[14:15] Number of IDs at 0.01 FDR: 7080
+[14:15] Calculating protein q-values
+[14:15] Number of proteins identified at 1% FDR: 1185 (precursor-level), 1185 (protein-level) (inference performed using proteotypic peptides only)
+[14:15] Quantification
+[14:16] Quantification information saved to centroid/MS_1452.mzML.quant
+
+[14:16] File #18/26
+[14:16] Loading run centroid/MS_1463.mzML
+[14:38] Pre-processing...
+[14:39] 2801 MS1 and 170807 MS2 scans in 2801 (inferred) and 934 (encoded) cycles, 8309 precursors in range
+[14:39] Calibrating with mass accuracies 30 (MS1), 8 (MS2)
+[14:45] RT window set to 3.11654
+[14:45] Recommended MS1 mass accuracy setting: 9 ppm
+[14:49] Main search
+[14:51] Removing low confidence identifications
+[14:53] Removing interfering precursors
+[14:53] Training neural networks on 7917 target and 4284 decoy PSMs
+[15:08] Number of IDs at 0.01 FDR: 7525
+[15:08] Calculating protein q-values
+[15:08] Number of proteins identified at 1% FDR: 1187 (precursor-level), 1187 (protein-level) (inference performed using proteotypic peptides only)
+[15:08] Quantification
+[15:09] Quantification information saved to centroid/MS_1463.mzML.quant
+
+[15:09] File #19/26
+[15:09] Loading run centroid/MS_1467.mzML
+[15:32] Pre-processing...
+[15:34] 2794 MS1 and 170423 MS2 scans in 2794 (inferred) and 932 (encoded) cycles, 8309 precursors in range
+[15:34] Calibrating with mass accuracies 30 (MS1), 9 (MS2)
+[15:39] RT window set to 3.24889
+[15:39] Recommended MS1 mass accuracy setting: 8 ppm
+[15:42] Main search
+[15:44] Removing low confidence identifications
+[15:46] Removing interfering precursors
+[15:46] Training neural networks on 7877 target and 3753 decoy PSMs
+[15:59] Number of IDs at 0.01 FDR: 7552
+[15:59] Calculating protein q-values
+[15:59] Number of proteins identified at 1% FDR: 1186 (precursor-level), 1186 (protein-level) (inference performed using proteotypic peptides only)
+[15:59] Quantification
+[16:00] Quantification information saved to centroid/MS_1467.mzML.quant
+
+[16:00] File #20/26
+[16:00] Loading run centroid/MS_1456.mzML
+[16:20] Pre-processing...
+[16:22] 2797 MS1 and 170605 MS2 scans in 2797 (inferred) and 933 (encoded) cycles, 8309 precursors in range
+[16:22] Calibrating with mass accuracies 30 (MS1), 9 (MS2)
+[16:26] RT window set to 3.00009
+[16:27] Recommended MS1 mass accuracy setting: 11 ppm
+[16:29] Main search
+[16:31] Removing low confidence identifications
+[16:33] Removing interfering precursors
+[16:33] Training neural networks on 7703 target and 3252 decoy PSMs
+[16:47] Number of IDs at 0.01 FDR: 7252
+[16:47] Calculating protein q-values
+[16:47] Number of proteins identified at 1% FDR: 1187 (precursor-level), 1187 (protein-level) (inference performed using proteotypic peptides only)
+[16:47] Quantification
+[16:48] Quantification information saved to centroid/MS_1456.mzML.quant
+
+[16:48] File #21/26
+[16:48] Loading run centroid/MS_1446.mzML
+[17:08] Pre-processing...
+[17:10] 2796 MS1 and 170511 MS2 scans in 2796 (inferred) and 932 (encoded) cycles, 8309 precursors in range
+[17:10] Calibrating with mass accuracies 30 (MS1), 9 (MS2)
+[17:14] RT window set to 2.93958
+[17:14] Recommended MS1 mass accuracy setting: 11 ppm
+[17:17] Main search
+[17:18] Removing low confidence identifications
+[17:20] Removing interfering precursors
+[17:20] Training neural networks on 7632 target and 2756 decoy PSMs
+[17:34] Number of IDs at 0.01 FDR: 7257
+[17:34] Calculating protein q-values
+[17:34] Number of proteins identified at 1% FDR: 1187 (precursor-level), 1186 (protein-level) (inference performed using proteotypic peptides only)
+[17:34] Quantification
+[17:35] Quantification information saved to centroid/MS_1446.mzML.quant
+
+[17:35] File #22/26
+[17:35] Loading run centroid/MS_1447.mzML
+[17:56] Pre-processing...
+[17:58] 2797 MS1 and 170586 MS2 scans in 2797 (inferred) and 933 (encoded) cycles, 8309 precursors in range
+[17:58] Calibrating with mass accuracies 30 (MS1), 9 (MS2)
+[18:03] RT window set to 2.97985
+[18:03] Recommended MS1 mass accuracy setting: 11 ppm
+[18:06] Main search
+[18:08] Removing low confidence identifications
+[18:10] Removing interfering precursors
+[18:10] Training neural networks on 7656 target and 2851 decoy PSMs
+[18:24] Number of IDs at 0.01 FDR: 7318
+[18:24] Calculating protein q-values
+[18:24] Number of proteins identified at 1% FDR: 1187 (precursor-level), 1187 (protein-level) (inference performed using proteotypic peptides only)
+[18:24] Quantification
+[18:25] Quantification information saved to centroid/MS_1447.mzML.quant
+
+[18:25] File #23/26
+[18:25] Loading run centroid/MS_1453.mzML
+[18:47] Pre-processing...
+[18:48] 2797 MS1 and 170558 MS2 scans in 2797 (inferred) and 933 (encoded) cycles, 8309 precursors in range
+[18:48] Calibrating with mass accuracies 30 (MS1), 9 (MS2)
+[18:53] RT window set to 3.08107
+[18:53] Recommended MS1 mass accuracy setting: 12 ppm
+[18:56] Main search
+[18:58] Removing low confidence identifications
+[19:00] Removing interfering precursors
+[19:00] Training neural networks on 7587 target and 2835 decoy PSMs
+[19:14] Number of IDs at 0.01 FDR: 7079
+[19:14] Calculating protein q-values
+[19:14] Number of proteins identified at 1% FDR: 1184 (precursor-level), 1185 (protein-level) (inference performed using proteotypic peptides only)
+[19:14] Quantification
+[19:15] Quantification information saved to centroid/MS_1453.mzML.quant
+
+[19:15] File #24/26
+[19:15] Loading run centroid/MS_1462.mzML
+[19:39] Pre-processing...
+[19:40] 2804 MS1 and 171030 MS2 scans in 2804 (inferred) and 935 (encoded) cycles, 8309 precursors in range
+[19:40] Calibrating with mass accuracies 30 (MS1), 9 (MS2)
+[19:46] RT window set to 3.10361
+[19:46] Recommended MS1 mass accuracy setting: 10 ppm
+[19:49] Main search
+[19:51] Removing low confidence identifications
+[19:54] Removing interfering precursors
+[19:54] Training neural networks on 7844 target and 4297 decoy PSMs
+[20:08] Number of IDs at 0.01 FDR: 7392
+[20:08] Calculating protein q-values
+[20:08] Number of proteins identified at 1% FDR: 1187 (precursor-level), 1187 (protein-level) (inference performed using proteotypic peptides only)
+[20:08] Quantification
+[20:09] Quantification information saved to centroid/MS_1462.mzML.quant
+
+[20:09] File #25/26
+[20:09] Loading run centroid/MS_1466.mzML
+[20:32] Pre-processing...
+[20:34] 2798 MS1 and 170648 MS2 scans in 2798 (inferred) and 933 (encoded) cycles, 8309 precursors in range
+[20:34] Calibrating with mass accuracies 30 (MS1), 8 (MS2)
+[20:39] RT window set to 3.24955
+[20:40] Recommended MS1 mass accuracy setting: 9 ppm
+[20:43] Main search
+[20:45] Removing low confidence identifications
+[20:48] Removing interfering precursors
+[20:48] Training neural networks on 7932 target and 4089 decoy PSMs
+[21:02] Number of IDs at 0.01 FDR: 7481
+[21:02] Calculating protein q-values
+[21:02] Number of proteins identified at 1% FDR: 1187 (precursor-level), 1187 (protein-level) (inference performed using proteotypic peptides only)
+[21:02] Quantification
+[21:03] Quantification information saved to centroid/MS_1466.mzML.quant
+
+[21:03] File #26/26
+[21:03] Loading run centroid/MS_1457.mzML
+[21:24] Pre-processing...
+[21:25] 2801 MS1 and 170827 MS2 scans in 2801 (inferred) and 934 (encoded) cycles, 8309 precursors in range
+[21:25] Calibrating with mass accuracies 30 (MS1), 8 (MS2)
+[21:30] RT window set to 3.02884
+[21:30] Recommended MS1 mass accuracy setting: 12 ppm
+[21:33] Main search
+[21:35] Removing low confidence identifications
+[21:37] Removing interfering precursors
+[21:37] Training neural networks on 7761 target and 3524 decoy PSMs
+[21:50] Number of IDs at 0.01 FDR: 7274
+[21:50] Calculating protein q-values
+[21:50] Number of proteins identified at 1% FDR: 1187 (precursor-level), 1187 (protein-level) (inference performed using proteotypic peptides only)
+[21:50] Quantification
+[21:51] Quantification information saved to centroid/MS_1457.mzML.quant
+
+[21:51] Cross-run analysis
+[21:51] Reading quantification information: 26 files
+[21:52] Quantifying peptides
+[22:54] Assembling protein groups
+[22:54] Quantifying proteins
+[22:54] Calculating q-values for protein and gene groups
+[22:54] Calculating global q-values for protein and gene groups
+[22:54] Protein groups with global q-value <= 0.01: 1187
+[22:55] Compressed report saved to diann/report-first-pass.parquet. Use R 'arrow' or Python 'PyArrow' package to process
+[22:55] Saving precursor levels matrix
+[22:55] Precursor levels matrix (1% precursor and protein group FDR) saved to diann/report-first-pass.pr_matrix.tsv.
+[22:55] Manifest saved to diann/report-first-pass.manifest.txt
+[22:55] Stats report saved to diann/report-first-pass.stats.tsv
+[22:55] Generating spectral library:
+[22:55] 7927 target and 9 decoy precursors saved
+[22:55] Spectral library saved to diann/report-lib.parquet
+
+[22:55] Loading spectral library diann/report-lib.parquet
+[22:55] Spectral library loaded: 1187 protein isoforms, 1187 protein groups and 7936 precursors in 7936 elution groups.
+[22:55] Loading protein annotations from FASTA UNIPROT_barcodes_by_design.fa
+[22:55] Annotating library proteins with information from the FASTA database
+[22:55] Gene names missing for some isoforms
+[22:55] Library contains 1187 proteins, and 0 genes
+[22:55] Initialising library
+[22:56] Saving the library to diann/report-lib.parquet.skyline.speclib
+
+
+Second pass: using the newly created spectral library to reanalyse the data
+
+[22:56] File #1/26
+[22:56] Loading run centroid/MS_1459.mzML
+[23:17] Pre-processing...
+[23:18] 2806 MS1 and 171110 MS2 scans in 2806 (inferred) and 936 (encoded) cycles, 7927 precursors in range
+[23:18] Calibrating with mass accuracies 30 (MS1), 8 (MS2)
+[23:23] RT window set to 1.2197
+[23:23] Recommended MS1 mass accuracy setting: 11 ppm
+[23:25] Main search
+[23:27] Removing low confidence identifications
+[23:29] Removing interfering precursors
+[23:29] Training neural networks on 7639 target and 2406 decoy PSMs
+[23:43] Number of IDs at 0.01 FDR: 7437
+[23:43] Calculating protein q-values
+[23:43] Number of proteins identified at 1% FDR: 1187 (precursor-level), 1187 (protein-level) (inference performed using proteotypic peptides only)
+[23:43] Quantification
+
+[23:44] File #2/26
+[23:44] Loading run centroid/MS_1468.mzML
+[24:05] Pre-processing...
+[24:07] 2798 MS1 and 170671 MS2 scans in 2798 (inferred) and 933 (encoded) cycles, 7927 precursors in range
+[24:07] Calibrating with mass accuracies 30 (MS1), 9 (MS2)
+[24:12] RT window set to 1.32427
+[24:13] Recommended MS1 mass accuracy setting: 8 ppm
+[24:15] Main search
+[24:17] Removing low confidence identifications
+[24:19] Removing interfering precursors
+[24:19] Training neural networks on 7780 target and 2599 decoy PSMs
+[24:33] Number of IDs at 0.01 FDR: 7697
+[24:33] Calculating protein q-values
+[24:33] Number of proteins identified at 1% FDR: 1187 (precursor-level), 1187 (protein-level) (inference performed using proteotypic peptides only)
+[24:33] Quantification
+
+[24:34] File #3/26
+[24:34] Loading run centroid/MS_1445.mzML
+[24:54] Pre-processing...
+[24:55] 2794 MS1 and 170398 MS2 scans in 2794 (inferred) and 932 (encoded) cycles, 7927 precursors in range
+[24:55] Calibrating with mass accuracies 30 (MS1), 10 (MS2)
+[25:00] RT window set to 1.21387
+[25:00] Recommended MS1 mass accuracy setting: 11 ppm
+[25:02] Main search
+[25:03] Removing low confidence identifications
+[25:05] Removing interfering precursors
+[25:05] Training neural networks on 7395 target and 1376 decoy PSMs
+[25:18] Number of IDs at 0.01 FDR: 7232
+[25:18] Calculating protein q-values
+[25:18] Number of proteins identified at 1% FDR: 1187 (precursor-level), 1187 (protein-level) (inference performed using proteotypic peptides only)
+[25:18] Quantification
+
+[25:18] File #4/26
+[25:18] Loading run centroid/MS_1451.mzML
+[25:39] Pre-processing...
+[25:40] 2797 MS1 and 170589 MS2 scans in 2797 (inferred) and 933 (encoded) cycles, 7927 precursors in range
+[25:40] Calibrating with mass accuracies 30 (MS1), 9 (MS2)
+[25:45] RT window set to 1.21432
+[25:45] Recommended MS1 mass accuracy setting: 10 ppm
+[25:47] Main search
+[25:48] Removing low confidence identifications
+[25:50] Removing interfering precursors
+[25:50] Training neural networks on 7525 target and 1657 decoy PSMs
+[26:03] Number of IDs at 0.01 FDR: 7376
+[26:03] Calculating protein q-values
+[26:03] Number of proteins identified at 1% FDR: 1187 (precursor-level), 1187 (protein-level) (inference performed using proteotypic peptides only)
+[26:03] Quantification
+
+[26:04] File #5/26
+[26:04] Loading run centroid/MS_1460.mzML
+[26:26] Pre-processing...
+[26:27] 2807 MS1 and 171175 MS2 scans in 2807 (inferred) and 936 (encoded) cycles, 7927 precursors in range
+[26:27] Calibrating with mass accuracies 30 (MS1), 9 (MS2)
+[26:32] RT window set to 1.23336
+[26:32] Recommended MS1 mass accuracy setting: 10 ppm
+[26:35] Main search
+[26:36] Removing low confidence identifications
+[26:38] Removing interfering precursors
+[26:38] Training neural networks on 7657 target and 2592 decoy PSMs
+[26:52] Number of IDs at 0.01 FDR: 7448
+[26:52] Calculating protein q-values
+[26:52] Number of proteins identified at 1% FDR: 1187 (precursor-level), 1187 (protein-level) (inference performed using proteotypic peptides only)
+[26:52] Quantification
+
+[26:52] File #6/26
+[26:52] Loading run centroid/MS_1449.mzML
+[27:15] Pre-processing...
+[27:16] 2798 MS1 and 170631 MS2 scans in 2798 (inferred) and 933 (encoded) cycles, 7927 precursors in range
+[27:16] Calibrating with mass accuracies 30 (MS1), 9 (MS2)
+[27:21] RT window set to 1.21374
+[27:21] Recommended MS1 mass accuracy setting: 10 ppm
+[27:23] Main search
+[27:24] Removing low confidence identifications
+[27:26] Removing interfering precursors
+[27:26] Training neural networks on 7514 target and 1650 decoy PSMs
+[27:40] Number of IDs at 0.01 FDR: 7361
+[27:40] Calculating protein q-values
+[27:40] Number of proteins identified at 1% FDR: 1186 (precursor-level), 1186 (protein-level) (inference performed using proteotypic peptides only)
+[27:40] Quantification
+
+[27:41] File #7/26
+[27:41] Loading run centroid/MS_1464.mzML
+[28:04] Pre-processing...
+[28:05] 2803 MS1 and 170922 MS2 scans in 2802 (inferred) and 934 (encoded) cycles, 7927 precursors in range
+[28:05] Calibrating with mass accuracies 30 (MS1), 9 (MS2)
+[28:11] RT window set to 1.33647
+[28:11] Recommended MS1 mass accuracy setting: 8 ppm
+[28:13] Main search
+[28:15] Removing low confidence identifications
+[28:17] Removing interfering precursors
+[28:17] Training neural networks on 7749 target and 2653 decoy PSMs
+[28:31] Number of IDs at 0.01 FDR: 7646
+[28:31] Calculating protein q-values
+[28:31] Number of proteins identified at 1% FDR: 1187 (precursor-level), 1187 (protein-level) (inference performed using proteotypic peptides only)
+[28:31] Quantification
+
+[28:32] File #8/26
+[28:32] Loading run centroid/MS_1455.mzML
+[28:57] Pre-processing...
+[28:58] 2796 MS1 and 170509 MS2 scans in 2796 (inferred) and 932 (encoded) cycles, 7927 precursors in range
+[28:58] Calibrating with mass accuracies 30 (MS1), 9 (MS2)
+[29:02] RT window set to 1.20473
+[29:03] Recommended MS1 mass accuracy setting: 12 ppm
+[29:05] Main search
+[29:06] Removing low confidence identifications
+[29:08] Removing interfering precursors
+[29:08] Training neural networks on 7516 target and 1740 decoy PSMs
+[29:21] Number of IDs at 0.01 FDR: 7295
+[29:21] Calculating protein q-values
+[29:21] Number of proteins identified at 1% FDR: 1187 (precursor-level), 1187 (protein-level) (inference performed using proteotypic peptides only)
+[29:21] Quantification
+
+[29:22] File #9/26
+[29:22] Loading run centroid/MS_1450.mzML
+[29:44] Pre-processing...
+[29:45] 2798 MS1 and 170635 MS2 scans in 2798 (inferred) and 933 (encoded) cycles, 7927 precursors in range
+[29:45] Calibrating with mass accuracies 30 (MS1), 9 (MS2)
+[29:50] RT window set to 1.21565
+[29:50] Recommended MS1 mass accuracy setting: 10 ppm
+[29:52] Main search
+[29:53] Removing low confidence identifications
+[29:55] Removing interfering precursors
+[29:55] Training neural networks on 7525 target and 1599 decoy PSMs
+[30:08] Number of IDs at 0.01 FDR: 7353
+[30:08] Calculating protein q-values
+[30:08] Number of proteins identified at 1% FDR: 1186 (precursor-level), 1186 (protein-level) (inference performed using proteotypic peptides only)
+[30:08] Quantification
+
+[30:08] File #10/26
+[30:08] Loading run centroid/MS_1461.mzML
+[30:31] Pre-processing...
+[30:32] 2806 MS1 and 171130 MS2 scans in 2806 (inferred) and 936 (encoded) cycles, 7927 precursors in range
+[30:32] Calibrating with mass accuracies 30 (MS1), 9 (MS2)
+[30:38] RT window set to 1.2618
+[30:38] Recommended MS1 mass accuracy setting: 10 ppm
+[30:40] Main search
+[30:42] Removing low confidence identifications
+[30:44] Removing interfering precursors
+[30:44] Training neural networks on 7675 target and 2607 decoy PSMs
+[30:59] Number of IDs at 0.01 FDR: 7465
+[30:59] Calculating protein q-values
+[30:59] Number of proteins identified at 1% FDR: 1187 (precursor-level), 1187 (protein-level) (inference performed using proteotypic peptides only)
+[30:59] Quantification
+
+[30:59] File #11/26
+[30:59] Loading run centroid/MS_1448.mzML
+[31:20] Pre-processing...
+[31:21] 2797 MS1 and 170607 MS2 scans in 2797 (inferred) and 933 (encoded) cycles, 7927 precursors in range
+[31:21] Calibrating with mass accuracies 30 (MS1), 9 (MS2)
+[31:26] RT window set to 1.21265
+[31:26] Recommended MS1 mass accuracy setting: 11 ppm
+[31:29] Main search
+[31:30] Removing low confidence identifications
+[31:32] Removing interfering precursors
+[31:32] Training neural networks on 7510 target and 1538 decoy PSMs
+[31:45] Number of IDs at 0.01 FDR: 7302
+[31:45] Calculating protein q-values
+[31:45] Number of proteins identified at 1% FDR: 1187 (precursor-level), 1187 (protein-level) (inference performed using proteotypic peptides only)
+[31:45] Quantification
+
+[31:46] File #12/26
+[31:46] Loading run centroid/MS_1465.mzML
+[32:06] Pre-processing...
+[32:08] 2799 MS1 and 170729 MS2 scans in 2799 (inferred) and 933 (encoded) cycles, 7927 precursors in range
+[32:08] Calibrating with mass accuracies 30 (MS1), 8 (MS2)
+[32:13] RT window set to 1.35872
+[32:13] Recommended MS1 mass accuracy setting: 8 ppm
+[32:15] Main search
+[32:16] Removing low confidence identifications
+[32:19] Removing interfering precursors
+[32:19] Training neural networks on 7741 target and 2514 decoy PSMs
+[32:33] Number of IDs at 0.01 FDR: 7607
+[32:33] Calculating protein q-values
+[32:33] Number of proteins identified at 1% FDR: 1187 (precursor-level), 1187 (protein-level) (inference performed using proteotypic peptides only)
+[32:33] Quantification
+
+[32:33] File #13/26
+[32:33] Loading run centroid/MS_1454.mzML
+[32:54] Pre-processing...
+[32:55] 2797 MS1 and 170595 MS2 scans in 2797 (inferred) and 933 (encoded) cycles, 7927 precursors in range
+[32:55] Calibrating with mass accuracies 30 (MS1), 9 (MS2)
+[33:00] RT window set to 1.21387
+[33:00] Recommended MS1 mass accuracy setting: 12 ppm
+[33:02] Main search
+[33:04] Removing low confidence identifications
+[33:06] Removing interfering precursors
+[33:06] Training neural networks on 7456 target and 1614 decoy PSMs
+[33:19] Number of IDs at 0.01 FDR: 7187
+[33:19] Calculating protein q-values
+[33:19] Number of proteins identified at 1% FDR: 1186 (precursor-level), 1186 (protein-level) (inference performed using proteotypic peptides only)
+[33:19] Quantification
+
+[33:19] File #14/26
+[33:19] Loading run centroid/MS_1458.mzML
+[33:41] Pre-processing...
+[33:42] 2800 MS1 and 170786 MS2 scans in 2800 (inferred) and 934 (encoded) cycles, 7927 precursors in range
+[33:42] Calibrating with mass accuracies 30 (MS1), 8 (MS2)
+[33:47] RT window set to 1.21855
+[33:48] Recommended MS1 mass accuracy setting: 11 ppm
+[33:50] Main search
+[33:51] Removing low confidence identifications
+[33:53] Removing interfering precursors
+[33:53] Training neural networks on 7571 target and 2198 decoy PSMs
+[34:07] Number of IDs at 0.01 FDR: 7388
+[34:07] Calculating protein q-values
+[34:07] Number of proteins identified at 1% FDR: 1187 (precursor-level), 1187 (protein-level) (inference performed using proteotypic peptides only)
+[34:07] Quantification
+
+[34:08] File #15/26
+[34:08] Loading run centroid/MS_1469.mzML
+[34:34] Pre-processing...
+[34:36] 2813 MS1 and 171590 MS2 scans in 2813 (inferred) and 938 (encoded) cycles, 7927 precursors in range
+[34:36] Calibrating with mass accuracies 30 (MS1), 10 (MS2)
+[34:43] RT window set to 1.26699
+[34:43] Recommended MS1 mass accuracy setting: 13 ppm
+[34:45] Main search
+[34:47] Removing low confidence identifications
+[34:49] Removing interfering precursors
+[34:49] Training neural networks on 7386 target and 3659 decoy PSMs
+[35:02] Number of IDs at 0.01 FDR: 6892
+[35:02] Calculating protein q-values
+[35:02] Number of proteins identified at 1% FDR: 1187 (precursor-level), 1186 (protein-level) (inference performed using proteotypic peptides only)
+[35:02] Quantification
+
+[35:03] File #16/26
+[35:03] Loading run centroid/MS_1444.mzML
+[35:24] Pre-processing...
+[35:25] 2788 MS1 and 170058 MS2 scans in 2788 (inferred) and 930 (encoded) cycles, 7927 precursors in range
+[35:25] Calibrating with mass accuracies 30 (MS1), 10 (MS2)
+[35:30] RT window set to 1.09151
+[35:30] Recommended MS1 mass accuracy setting: 14 ppm
+[35:32] Main search
+[35:33] Removing low confidence identifications
+[35:34] Removing interfering precursors
+[35:34] Training neural networks on 6910 target and 1115 decoy PSMs
+[35:48] Number of IDs at 0.01 FDR: 6631
+[35:48] Calculating protein q-values
+[35:48] Number of proteins identified at 1% FDR: 1174 (precursor-level), 1173 (protein-level) (inference performed using proteotypic peptides only)
+[35:48] Quantification
+
+[35:48] File #17/26
+[35:48] Loading run centroid/MS_1452.mzML
+[36:09] Pre-processing...
+[36:10] 2801 MS1 and 170821 MS2 scans in 2801 (inferred) and 934 (encoded) cycles, 7927 precursors in range
+[36:10] Calibrating with mass accuracies 30 (MS1), 9 (MS2)
+[36:15] RT window set to 1.208
+[36:16] Recommended MS1 mass accuracy setting: 13 ppm
+[36:18] Main search
+[36:19] Removing low confidence identifications
+[36:21] Removing interfering precursors
+[36:21] Training neural networks on 7455 target and 1591 decoy PSMs
+[36:34] Number of IDs at 0.01 FDR: 7230
+[36:34] Calculating protein q-values
+[36:34] Number of proteins identified at 1% FDR: 1185 (precursor-level), 1186 (protein-level) (inference performed using proteotypic peptides only)
+[36:34] Quantification
+
+[36:35] File #18/26
+[36:35] Loading run centroid/MS_1463.mzML
+[36:58] Pre-processing...
+[37:00] 2801 MS1 and 170807 MS2 scans in 2801 (inferred) and 934 (encoded) cycles, 7927 precursors in range
+[37:00] Calibrating with mass accuracies 30 (MS1), 8 (MS2)
+[37:05] RT window set to 1.27232
+[37:05] Recommended MS1 mass accuracy setting: 9 ppm
+[37:08] Main search
+[37:09] Removing low confidence identifications
+[37:11] Removing interfering precursors
+[37:11] Training neural networks on 7734 target and 2512 decoy PSMs
+[37:25] Number of IDs at 0.01 FDR: 7618
+[37:25] Calculating protein q-values
+[37:25] Number of proteins identified at 1% FDR: 1187 (precursor-level), 1187 (protein-level) (inference performed using proteotypic peptides only)
+[37:25] Quantification
+
+[37:26] File #19/26
+[37:26] Loading run centroid/MS_1467.mzML
+[37:47] Pre-processing...
+[37:48] 2794 MS1 and 170423 MS2 scans in 2794 (inferred) and 932 (encoded) cycles, 7927 precursors in range
+[37:48] Calibrating with mass accuracies 30 (MS1), 9 (MS2)
+[37:53] RT window set to 1.36798
+[37:53] Recommended MS1 mass accuracy setting: 8 ppm
+[37:56] Main search
+[37:57] Removing low confidence identifications
+[37:59] Removing interfering precursors
+[37:59] Training neural networks on 7727 target and 2197 decoy PSMs
+[38:12] Number of IDs at 0.01 FDR: 7617
+[38:12] Calculating protein q-values
+[38:12] Number of proteins identified at 1% FDR: 1187 (precursor-level), 1187 (protein-level) (inference performed using proteotypic peptides only)
+[38:12] Quantification
+
+[38:13] File #20/26
+[38:13] Loading run centroid/MS_1456.mzML
+[38:34] Pre-processing...
+[38:35] 2797 MS1 and 170605 MS2 scans in 2797 (inferred) and 933 (encoded) cycles, 7927 precursors in range
+[38:35] Calibrating with mass accuracies 30 (MS1), 9 (MS2)
+[38:40] RT window set to 1.20983
+[38:40] Recommended MS1 mass accuracy setting: 12 ppm
+[38:42] Main search
+[38:43] Removing low confidence identifications
+[38:45] Removing interfering precursors
+[38:45] Training neural networks on 7569 target and 1857 decoy PSMs
+[38:59] Number of IDs at 0.01 FDR: 7339
+[38:59] Calculating protein q-values
+[38:59] Number of proteins identified at 1% FDR: 1187 (precursor-level), 1187 (protein-level) (inference performed using proteotypic peptides only)
+[38:59] Quantification
+
+[38:59] File #21/26
+[38:59] Loading run centroid/MS_1446.mzML
+[39:20] Pre-processing...
+[39:22] 2796 MS1 and 170511 MS2 scans in 2796 (inferred) and 932 (encoded) cycles, 7927 precursors in range
+[39:22] Calibrating with mass accuracies 30 (MS1), 9 (MS2)
+[39:26] RT window set to 1.2161
+[39:26] Recommended MS1 mass accuracy setting: 11 ppm
+[39:28] Main search
+[39:30] Removing low confidence identifications
+[39:31] Removing interfering precursors
+[39:32] Training neural networks on 7484 target and 1543 decoy PSMs
+[39:45] Number of IDs at 0.01 FDR: 7313
+[39:45] Calculating protein q-values
+[39:45] Number of proteins identified at 1% FDR: 1187 (precursor-level), 1187 (protein-level) (inference performed using proteotypic peptides only)
+[39:45] Quantification
+
+[39:46] File #22/26
+[39:46] Loading run centroid/MS_1447.mzML
+[40:08] Pre-processing...
+[40:09] 2797 MS1 and 170586 MS2 scans in 2797 (inferred) and 933 (encoded) cycles, 7927 precursors in range
+[40:09] Calibrating with mass accuracies 30 (MS1), 9 (MS2)
+[40:14] RT window set to 1.21428
+[40:14] Recommended MS1 mass accuracy setting: 11 ppm
+[40:16] Main search
+[40:17] Removing low confidence identifications
+[40:19] Removing interfering precursors
+[40:19] Training neural networks on 7523 target and 1582 decoy PSMs
+[40:32] Number of IDs at 0.01 FDR: 7335
+[40:32] Calculating protein q-values
+[40:32] Number of proteins identified at 1% FDR: 1187 (precursor-level), 1187 (protein-level) (inference performed using proteotypic peptides only)
+[40:32] Quantification
+
+[40:33] File #23/26
+[40:33] Loading run centroid/MS_1453.mzML
+[40:53] Pre-processing...
+[40:54] 2797 MS1 and 170558 MS2 scans in 2797 (inferred) and 933 (encoded) cycles, 7927 precursors in range
+[40:54] Calibrating with mass accuracies 30 (MS1), 9 (MS2)
+[40:58] RT window set to 1.21651
+[40:58] Recommended MS1 mass accuracy setting: 13 ppm
+[41:00] Main search
+[41:02] Removing low confidence identifications
+[41:03] Removing interfering precursors
+[41:03] Training neural networks on 7461 target and 1560 decoy PSMs
+[41:17] Number of IDs at 0.01 FDR: 7215
+[41:17] Calculating protein q-values
+[41:17] Number of proteins identified at 1% FDR: 1185 (precursor-level), 1185 (protein-level) (inference performed using proteotypic peptides only)
+[41:17] Quantification
+
+[41:17] File #24/26
+[41:17] Loading run centroid/MS_1462.mzML
+[41:41] Pre-processing...
+[41:42] 2804 MS1 and 171030 MS2 scans in 2804 (inferred) and 935 (encoded) cycles, 7927 precursors in range
+[41:42] Calibrating with mass accuracies 30 (MS1), 9 (MS2)
+[41:47] RT window set to 1.24185
+[41:47] Recommended MS1 mass accuracy setting: 10 ppm
+[41:49] Main search
+[41:51] Removing low confidence identifications
+[41:53] Removing interfering precursors
+[41:53] Training neural networks on 7678 target and 2508 decoy PSMs
+[42:07] Number of IDs at 0.01 FDR: 7508
+[42:07] Calculating protein q-values
+[42:07] Number of proteins identified at 1% FDR: 1187 (precursor-level), 1187 (protein-level) (inference performed using proteotypic peptides only)
+[42:07] Quantification
+
+[42:08] File #25/26
+[42:08] Loading run centroid/MS_1466.mzML
+[42:32] Pre-processing...
+[42:33] 2798 MS1 and 170648 MS2 scans in 2798 (inferred) and 933 (encoded) cycles, 7927 precursors in range
+[42:33] Calibrating with mass accuracies 30 (MS1), 8 (MS2)
+[42:38] RT window set to 1.37644
+[42:38] Recommended MS1 mass accuracy setting: 8 ppm
+[42:41] Main search
+[42:42] Removing low confidence identifications
+[42:44] Removing interfering precursors
+[42:44] Training neural networks on 7746 target and 2455 decoy PSMs
+[42:58] Number of IDs at 0.01 FDR: 7607
+[42:58] Calculating protein q-values
+[42:58] Number of proteins identified at 1% FDR: 1187 (precursor-level), 1187 (protein-level) (inference performed using proteotypic peptides only)
+[42:58] Quantification
+
+[42:59] File #26/26
+[42:59] Loading run centroid/MS_1457.mzML
+[43:21] Pre-processing...
+[43:22] 2801 MS1 and 170827 MS2 scans in 2801 (inferred) and 934 (encoded) cycles, 7927 precursors in range
+[43:22] Calibrating with mass accuracies 30 (MS1), 8 (MS2)
+[43:27] RT window set to 1.21451
+[43:27] Recommended MS1 mass accuracy setting: 12 ppm
+[43:29] Main search
+[43:30] Removing low confidence identifications
+[43:32] Removing interfering precursors
+[43:32] Training neural networks on 7601 target and 2063 decoy PSMs
+[43:45] Number of IDs at 0.01 FDR: 7348
+[43:45] Calculating protein q-values
+[43:45] Number of proteins identified at 1% FDR: 1187 (precursor-level), 1187 (protein-level) (inference performed using proteotypic peptides only)
+[43:45] Quantification
+
+[43:46] Cross-run analysis
+[43:46] Reading quantification information: 26 files
+[43:46] Quantifying peptides
+[45:26] Quantification parameters: 0.220324, 0.00246764, 0.000732053, 0.0105988, 0.0121172, 0.0110941, 0.266842, 0.0638832, 0.107511, 0.0125372, 0.0479207, 0.0344178, 0.307483, 0.0500728, 0.0535604, 0.0875685
+[46:00] Quantifying proteins
+[46:00] Calculating q-values for protein and gene groups
+[46:00] Calculating global q-values for protein and gene groups
+[46:00] Protein groups with global q-value <= 0.01: 1187
+[46:01] Compressed report saved to diann/report.parquet. Use R 'arrow' or Python 'PyArrow' package to process
+[46:01] Saving precursor levels matrix
+[46:01] Precursor levels matrix (1% precursor and protein group FDR) saved to diann/report.pr_matrix.tsv.
+[46:01] Saving protein group levels matrix
+[46:01] Protein groups matrix saved to diann/report.pg_matrix.tsv.
+[46:01] Saving gene group levels matrix
+[46:01] Gene groups matrix saved to diann/report.gg_matrix.tsv.
+[46:01] Saving unique genes levels matrix
+[46:01] Unique genes matrix saved to diann/report.unique_genes_matrix.tsv.
+[46:01] Manifest saved to diann/report.manifest.txt
+[46:01] Stats report saved to diann/report.stats.tsv
+Finished
+
+
+How to cite:
+using DIA-NN: Demichev et al, Nature Methods, 2020, https://www.nature.com/articles/s41592-019-0638-x
+analysing Scanning SWATH: Messner et al, Nature Biotechnology, 2021, https://www.nature.com/articles/s41587-021-00860-4
+analysing PTMs: Steger et al, Nature Communications, 2021, https://www.nature.com/articles/s41467-021-25454-1
+analysing dia-PASEF: Demichev et al, Nature Communications, 2022, https://www.nature.com/articles/s41467-022-31492-0
+analysing Slice-PASEF: Szyrwiel et al, biorxiv, 2022, https://doi.org/10.1101/2022.10.31.514544
+plexDIA / multiplexed DIA: Derks et al, Nature Biotechnology, 2023, https://www.nature.com/articles/s41587-022-01389-w
+CysQuant: Huang et al, Redox Biology, 2023, https://doi.org/10.1016/j.redox.2023.102908
+using QuantUMS: Kistner at al, biorxiv, 2023, https://doi.org/10.1101/2023.06.20.545604
+[46:01] Log saved to diann/report.log.txt

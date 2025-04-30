@@ -1,0 +1,3 @@
+ModuleNotFoundError in file /net/software/lab/ms_barcoding/pipelines/0_make_barcodes/n_terminal_codes/barcode_gen.smk, line 26:
+No module named 'postdoc'
+  File "/net/software/lab/ms_barcoding/pipelines/0_make_barcodes/n_terminal_codes/barcode_gen.smk", line 26, in <module>

@@ -1,0 +1,17 @@
+samples:
+  # two raw files are incomplete
+  gate: >-
+    date == "2023-12-20"
+    & sample == ['MS_1444', 'MS_1445', 'MS_1446', 'MS_1447', 'MS_1448', 'MS_1449', 'MS_1450', 'MS_1451', 'MS_1452', 'MS_1453', 'MS_1454', 'MS_1455', 'MS_1456', 'MS_1457', 'MS_1458', 'MS_1459', 'MS_1460', 'MS_1461', 'MS_1462', 'MS_1463', 'MS_1464', 'MS_1465', 'MS_1466', 'MS_1467', 'MS_1468', 'MS_1469']
+    & sample != []
+
+designs:
+  table: ../example_files/Tetrahedral_set_1_designs.csv
+    #gate: source == ["BH_IL6R_variants", "CD98_binders", "TS_variants"]
+
+convert_raw:
+  flags: [
+    # '--noPeakPicking'
+    ]
+
+process_with_diann:
