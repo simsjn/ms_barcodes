@@ -42,8 +42,7 @@ command_lists = {
     }
 
 # path to PEAR executable
-#pear = '/home/longxing/bin/pear-0.9.10-bin-64/pear-0.9.10-bin-64'
-pear = '/home/simsjn/pear_test/pear-0.9.11-linux-x86_64/bin/pear'
+pear = f'{ms_barcoding_dir}/pear/pear-0.9.11-linux-x86_64/bin/pear'
 ngs_app = f'{ms_barcoding_dir}/packages/postdoc/scripts/ngs_app.sh'
 
 # columns

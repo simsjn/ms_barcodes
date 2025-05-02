@@ -19,4 +19,9 @@ enter the DIA-NN folder: `cd DIA-NN`
 Move DIA-NN-2.0-Academia-Linux.zip into this folder and unzip it: `unzip DIA-NN-2.0-Academia-Linux.zip`
 if you have build the apptainer image: `sh make-docker.sh`
 otherwise you can build it from the included .def file: `apptainer build diann-2.0.sif diann-2.0.0.def`
-symbolically link the image in the apptainer folder: `cd apptainers ; ln -s ..:DIA-NN/diann-2.0.sif . ; ln -s ../DIA-NN/diann-2.0.0.def .` 
+symbolically link the image in the apptainer folder: `cd apptainers ; ln -s ..:DIA-NN/diann-2.0.sif . ; ln -s ../DIA-NN/diann-2.0.0.def .`
+
+
+3. build apptainer
+enter the apptainer directory: `cd apptainers`
+build the ms_barcoding apptainer: `apptainer build ms_barcoding.sif ms_barcoding.def` 

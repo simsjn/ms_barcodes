@@ -44,14 +44,6 @@ IncludeCmd: yes
     make install
 
 
-    # Download and install PEAR
-    wget https://codeload.github.com/tseemann/PEAR/tar.gz/refs/tags/0.9.11 -O pear.tar.gz
-    tar -xzf pear.tar.gz
-    cd PEAR-0.9.11
-    ./configure
-    make
-    make install
-
     # Building DNAWorks
     # Set working directory
     mkdir -p /opt/dnaworks
