@@ -15,13 +15,14 @@ mv prosit1 spectra
 2. Setup DIA-NN
 
 Download DIA-NN-2.0-Academia-Linux from https://github.com/vdemichev/DiaNN/releases/tag/2.0
-enter the DIA-NN folder: `cd DIA-NN`
+Enter the DIA-NN folder: `cd DIA-NN`
 Move DIA-NN-2.0-Academia-Linux.zip into this folder and unzip it: `unzip DIA-NN-2.0-Academia-Linux.zip`
-if you have build the apptainer image: `sh make-docker.sh`
-otherwise you can build it from the included .def file: `apptainer build diann-2.0.sif diann-2.0.0.def`
-symbolically link the image in the apptainer folder: `cd apptainers ; ln -s ..:DIA-NN/diann-2.0.sif . ; ln -s ../DIA-NN/diann-2.0.0.def .`
+If you have build the apptainer image: `sh make-docker.sh`
+Otherwise you can build it from the included .def file: `apptainer build diann-2.0.sif diann-2.0.0.def`
+Symbolically link the image in the apptainer folder: `cd apptainers ; ln -s ..:DIA-NN/diann-2.0.sif . ; ln -s ../DIA-NN/diann-2.0.0.def .`
 
 
 3. build apptainer
-enter the apptainer directory: `cd apptainers`
-build the ms_barcoding apptainer: `apptainer build ms_barcoding.sif ms_barcoding.def` 
+
+Enter the apptainer directory: `cd apptainers`
+Build the ms_barcoding apptainer: `apptainer build ms_barcoding.sif ms_barcoding.def` 
