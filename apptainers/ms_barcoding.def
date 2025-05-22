@@ -3,10 +3,7 @@ From: ubuntu
 IncludeCmd: yes
 
 %files
-    ../prosit/models/spectra /root/model_spectra
-    ../prosit/models/irt /root/model_irt
     ms_barcoding.yaml /opt/ms_barcoding.yaml
-    ../prosit
     /etc/apt/sources.list
 
 %post
@@ -42,7 +39,6 @@ IncludeCmd: yes
     ./configure --prefix=/opt/python3
     make -j$(nproc)
     make install
-
 
     # Building DNAWorks
     # Set working directory

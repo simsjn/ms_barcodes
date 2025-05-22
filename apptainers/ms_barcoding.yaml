@@ -15,7 +15,6 @@ dependencies:
   - ipython
   - joblib  
   - jupyter
-  - keras
   - lxml
   - matplotlib  
   - mock  
@@ -37,11 +36,10 @@ dependencies:
   - seaborn
   - snakemake
   - scikit-learn
-  - tensorflow-cpu
   - tqdm
   - thermorawfileparser
   - wget
   - xarray
 
   - pip:
-    - ../prosit/ 
+    - koinapy
