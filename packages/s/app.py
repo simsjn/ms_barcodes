@@ -1,6 +1,17 @@
 import fire
 import os, sys
-sys.path.append('/net/software/lab/ms_barcoding/packages/')
+
+def access_directory_above(levels=1):
+    current_dir = os.path.dirname(os.path.abspath(__file__))
+    parent_dir = current_dir
+    for _ in range(levels):
+         parent_dir = os.path.dirname(parent_dir)
+    return parent_dir
+
+ms_barcoding_dir = access_directory_above(levels=1)
+
+
+sys.path.append(f'{ms_barcoding_dir}/packages/')
 import postdoc.lab.sanger_app
 import postdoc.flycodes.prosit_app
 

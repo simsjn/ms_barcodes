@@ -9,9 +9,7 @@ ms_barcoding_dir="$(dirname "${package_dir}")"
 export PYTHONPATH=$ms_barcoding_dir/apptainers::$ms_barcoding_dir/packages
 export PATH=/opt/micromamba:$PATH
 
-#apptainer exec --slurm "${ms_barcoding_dir}"/apptainers/ms_barcoding.sif micromamba run -n ms_barcoding python "${script_dir}"/app.py "$@"
-#apptainer exec --slurm /net/software/lab/ms_barcoding/apptainers/ms_barcoding.sif micromamba run -n ms_barcoding python "${script_dir}"/app.py "$@"
-apptainer exec --slurm /net/software/lab/ms_barcoding/apptainers/ms_barcoding.sif micromamba run -n ms_barcoding python /net/software/lab/ms_barcoding/packages/s/app.py "$@"
+apptainer exec --slurm $ms_barcoding_dir/apptainers/ms_barcoding.sif micromamba run -n ms_barcoding python $ms_barcoding_dir/packages/s/app.py "$@"
 <<'###EXAMPLES'
 
 /home/dfeldman/s/app.sh calculate_overlap --help
