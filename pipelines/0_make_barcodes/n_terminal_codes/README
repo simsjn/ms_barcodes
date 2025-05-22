@@ -1,3 +1,7 @@
 this script is to make n-terminal barcodes:
 
-apptainer exec path/to/ms_barcoding/apptainers/ms_barcoding.sif bash -c "micromamba run -n ms_barcoding ./run.sh run_101"
+you can submit to slurm with this command. Be sure to specify in the run.sh script where the `ms_barcoding.sif` image lives!
+sbatch run.sh run_101 --cores 8
+
+if you're running interactively, request ample resources (128g, 1-10 cpus) and run with:
+./run.sh run_101 --cores 8

@@ -1,30 +1,20 @@
 # IMPORTS
 import sys, os
-ms_barcoding_dir = '/'.join(os.getcwd().split('/')[:-3]) # change this to be the path to your ms_barcoding directory
+ms_barcoding_dir = '/'.join(os.getcwd().split('/')[:-3]) # change this to be the path to your ms_barcoding directory 
 sys.path.append(f'{ms_barcoding_dir}/packages')
-print('MS_barcoding directory' + ms_barcoding_dir)
-sys.path.append('/net/software/lab/ms_barcoding/packages')
 import postdoc.flycodes as fly
 from postdoc.flycodes import designs
+from postdoc.flycodes import design as des
 from postdoc.utils import timestamp, csv_frame
 
 import numpy as np
 import pandas as pd
 import inspect
+from koinapy import Koina
 
 # CONSTANTS
 
 GPU_MEM_FRACTION = 0.1
-
-get_first = lambda xs: [x for x in xs if os.path.exists(x)][0]
-MODEL_IRT = get_first([
-    '/root/model_spectra', # apptainer
-    f'{ms_barcoding_dir}/prosit/models/irt/',
-])
-MODEL_SPECTRA = get_first([
-    '/root/model_irt', # apptainer
-    f'{ms_barcoding_dir}/prosit/models/spectra/',
-])
 
 # CONFIG
 
@@ -122,8 +112,7 @@ rule predict_prosit:
     resources:
         gpu_mem_tenths=1
     run:
-        d_spectra, d_irt = fly.load_prosit_models_cpu(
-            MODEL_SPECTRA, MODEL_IRT)
+        d_spectra, d_irt = des.load_prosit_models_koina()
         df_peptides = pd.concat([pd.read_csv(f) for f in input])
         if len(df_peptides) == 0:
             for f in output:
@@ -133,7 +122,7 @@ rule predict_prosit:
             # shuffle
             .sample(frac=1, replace=False, random_state=0)
             .head(M.pred_barcodes_per_mz_bin)
-            .pipe(fly.add_prosit, d_spectra, d_irt, 
+            .pipe(des.add_prosit_koina, d_spectra, d_irt, 
                 M.normalized_collision_energy)
             .assign(iRT_bin=lambda x: 
                     x['iRT'].pipe(fly.bin_by_value, 

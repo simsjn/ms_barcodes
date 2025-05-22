@@ -1,1 +1,0 @@
-apptainer run --bind /mnt/software:/software --pwd $PWD ../../../../apptainers/ms_barcoding_old_v2.sif ../run.sh run_101
