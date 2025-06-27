@@ -42,7 +42,7 @@ Enter the DIA-NN folder: `cd DIA-NN`
 
 Move DIA-NN-2.0-Academia-Linux.zip into this folder and unzip it: `unzip DIA-NN-2.0-Academia-Linux.zip`
 
-If you have build the apptainer image: `sh make-docker.sh`
+If you have this file, build the apptainer image: `sh make-docker.sh`
 
 Otherwise you can build it from the included .def file: `apptainer build diann-2.0.sif diann-2.0.0.def`
 
@@ -60,10 +60,10 @@ ln -s ../DIA-NN/diann-2.0.0.def .
 
 Enter the apptainer directory: `cd apptainers`
 
-Build the ms_barcoding apptainer: `apptainer build ms_barcoding.sif ms_barcoding.def` 
+Build the `ms_barcoding` apptainer: `apptainer build ms_barcoding.sif ms_barcoding.def` 
 
 
 
 ## Usage
 
-Barcode generation, library generation, NGS analysisFor each of the pipelines, examples can be found in `bash pipelines/`
+Barcode generation, library generation, NGS analysis, and DIA analysis examples can be found in `pipelines/`
