@@ -30,21 +30,28 @@ cd ms_barcodes
 ```
 
 ### 1. Setup DIA-NN
+
+Download [DIA-NN-2.0-Academia-Linux](https://github.com/vdemichev/DiaNN/releases/tag/2.0)
+Enter the DIA-NN folder: `bash cd DIA-NN`
+Move DIA-NN-2.0-Academia-Linux.zip into this folder and unzip it: `bash unzip DIA-NN-2.0-Academia-Linux.zip`
+If you have build the apptainer image: `bash sh make-docker.sh`
+Otherwise you can build it from the included .def file: `bash apptainer build diann-2.0.sif diann-2.0.0.def`
+Symbolically link the image in the apptainer folder: 
 ```bash
-Download DIA-NN-2.0-Academia-Linux from https://github.com/vdemichev/DiaNN/releases/tag/2.0
-Enter the DIA-NN folder: `cd DIA-NN`
-Move DIA-NN-2.0-Academia-Linux.zip into this folder and unzip it: `unzip DIA-NN-2.0-Academia-Linux.zip`
-If you have build the apptainer image: `sh make-docker.sh`
-Otherwise you can build it from the included .def file: `apptainer build diann-2.0.sif diann-2.0.0.def`
-Symbolically link the image in the apptainer folder: `cd apptainers ; ln -s ..:DIA-NN/diann-2.0.sif . ; ln -s ../DIA-NN/diann-2.0.0.def .`
+cd apptainers
+
+ln -s ..:DIA-NN/diann-2.0.sif . 
+
+ln -s ../DIA-NN/diann-2.0.0.def .
 ```
 
-### 2. build apptainer
-```bash
-Enter the apptainer directory: `cd apptainers`
-Build the ms_barcoding apptainer: `apptainer build ms_barcoding.sif ms_barcoding.def` 
 
-```
+### 2. Build ms_barcoding apptainer
+
+Enter the apptainer directory: `bash cd apptainers`
+Build the ms_barcoding apptainer: `bash apptainer build ms_barcoding.sif ms_barcoding.def` 
+
+
 
 ## Usage
 
