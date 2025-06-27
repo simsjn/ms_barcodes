@@ -15,7 +15,7 @@ The use of peptide barcoding technology enables the characterization of large li
 
 
 <p align="center">
-  <img src="images/MS_barcodes_intro.png" alt="Barcode Diagram" width="400"/>
+  <img src="images/MS_barcodes_intro.png" alt="Barcode Diagram"/>
 </p>
 
 ---
