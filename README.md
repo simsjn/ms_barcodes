@@ -8,6 +8,11 @@ This repo uses [Apptainer](https://apptainer.org/) to manage package dependencie
 
 For questions or issues, please contact [simsjn@uw.edu](mailto:simsjn@uw.edu).
 
+
+## Overview:
+
+The use of peptide barcoding technology enables the characterization of large libraries of proteins expressed in a single pool. Building off of previous work, we have generated a protocol to 1) generate libarires of barcodes designed to separate efficiently on reverse-phase liquid chromatography, ionize efficiently, and ultimately be accurately quantified in data-independent acquisition (DIA) protocols using Orbitrap mass spectrometers. To simplify the experimental pipeline, we have written a series of pipelines to 1) generate barcode libraries with favorable detection properties, 2) uniquely link barcodes to a set of input protein sequences, 3) analyze next-generation sequenceing (NGS) data to evaluate library coverage, and 4) process DIA data using DIA-NN. Each of these steps is carried out in a separate pipeline with package dependencies contained within the ms_barcoding apptainer image. 
+
 ---
 
 ## Table of Contents
@@ -54,9 +59,11 @@ ln -s ../DIA-NN/diann-2.0.0.def .
 ### 2. Build ms_barcoding apptainer
 
 Enter the apptainer directory: `bash cd apptainers`
+
 Build the ms_barcoding apptainer: `bash apptainer build ms_barcoding.sif ms_barcoding.def` 
 
 
 
 ## Usage
 
+Barcode generation, library generation, NGS analysisFor each of the pipelines, examples can be found in `bash pipelines/`
