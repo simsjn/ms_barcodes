@@ -24,9 +24,6 @@ The use of peptide barcoding technology enables the characterization of large li
 
 - [Installation](#installation)
 - [Usage](#usage)
-- [Features](#features)
-- [Contributing](#contributing)
-- [License](#license)
 
 ---
 
