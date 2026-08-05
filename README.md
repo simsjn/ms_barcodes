@@ -4,9 +4,9 @@ This GitHub repository contains code to generate barcode libraries as described 
 
 > **Massively parallel assessment of designed protein solution properties using mass spectrometry and peptide barcoding**
 
-This repo uses [Apptainer](https://apptainer.org/) to manage package dependencies.
+This repo uses [Apptainer](https://apptainer.org/) to manage package dependencies. Apptainers take under 1 hour to install on a typical computer.
 
-For questions or issues, please contact [simsjn@uw.edu](mailto:simsjn@uw.edu).
+For questions or issues, please contact [simsjn@uw.edu](mailto:simsjn@uw.edu) or [jnsims56@gmail.com](mailto:jnsims56@gmail.com).
 
 
 ## Overview:
