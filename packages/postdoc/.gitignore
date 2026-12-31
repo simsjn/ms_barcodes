@@ -2,7 +2,6 @@
 *.DS_Store
 resources/._*
 resources/pdb_db.csv
-resources/rule_sets.csv
 resources/pdbs/
 scripts/external/
 external/
@@ -138,4 +137,7 @@ dmypy.json
 
 # Pyre type checker
 .pyre/
-resources/rule_sets.csv
+
+# resources/rule_sets.csv was ignored here because it is generated from a Google Sheet
+# by drive_api/download_gsheet.py. It is now committed: the barcode design rules are
+# needed to reproduce the published barcode sets, and the pipeline cannot run without it.

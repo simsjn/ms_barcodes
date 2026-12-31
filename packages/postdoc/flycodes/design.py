@@ -780,6 +780,106 @@ def add_prosit(df, d_spectra, d_irt, collision_energy, col='sequence',
     return pd.concat(arr)
 
 
+def load_prosit_models_koina(server_url='koina.wilhelmlab.org:443', ssl=True,
+                             intensity_model='Prosit_2019_intensity',
+                             irt_model='Prosit_2019_irt'):
+    """Connect to Koina-hosted Prosit models, in place of local TensorFlow models.
+
+    Returns `(d_spectra, d_irt)`, two `koinapy.Koina` clients, to be passed to
+    `add_prosit_koina` exactly as the models returned by `load_prosit_models` are passed to
+    `add_prosit`. Unlike the local models these hold no GPU memory; inference happens on the
+    Koina server, so barcode generation requires network access.
+
+    The barcodes in Sims & Feldman et al. were predicted with Prosit 2019 (HCD intensity and
+    iRT), which are these two model names.
+    """
+    from koinapy import Koina
+
+    d_spectra = Koina(model_name=intensity_model, server_url=server_url, ssl=ssl)
+    d_irt = Koina(model_name=irt_model, server_url=server_url, ssl=ssl)
+    return d_spectra, d_irt
+
+
+def _koina_ion_column(annotation):
+    """Translate a Koina fragment annotation to the column name used by `add_prosit`.
+
+    Koina returns annotations such as `y1+1` or `b12+3` (as bytes or str); `add_prosit` names
+    the same ion `y1_1p` / `b12_3p`, and the rest of this module's filters
+    (`sort_by_spectral_efficiency`, `usable_ion_gate`) expect that spelling.
+    """
+    if isinstance(annotation, bytes):
+        annotation = annotation.decode()
+    match = re.match(r'([yb])(\d+)\+(\d+)$', str(annotation).strip())
+    if match is None:
+        return None
+    ion_type, length, charge = match.groups()
+    return f'{ion_type}{int(length)}_{int(charge)}p'
+
+
+def add_prosit_koina(df, d_spectra, d_irt, collision_energy, col='sequence',
+                     intensity_threshold=0.01, chunk_size=int(1e5),
+                     precursor_charge=2, disable_progress_bar=False):
+    """Koina equivalent of `add_prosit`: add predicted iRT and fragment intensity columns.
+
+    Drop-in replacement, with the same column contract: an `iRT` column, and one column per
+    fragment ion named `{ion_type}{length}_{charge}p`, keeping only ions whose predicted
+    intensity exceeds `intensity_threshold` in at least one row. Prosit normalises intensities
+    base-to-peak across ions, so the threshold has the same meaning as in `add_prosit`.
+
+    Columns are named from the annotations Koina returns rather than from a fixed output order,
+    so a change in the server's ion ordering cannot silently shift the intensities into the
+    wrong columns.
+
+    `chunk_size` bounds the request size rather than GPU memory, so it is smaller here than in
+    `add_prosit`.
+    """
+    df = df.copy()
+    num_chunks = int(np.ceil(len(df) / chunk_size))
+    arr = []
+    for chunk in tqdm(range(num_chunks), desc='Koina Prosit'):
+        df_ = df.iloc[chunk*chunk_size:(chunk + 1)*chunk_size].copy()
+        peptides = df_[col].to_numpy()
+
+        inputs = {
+            'peptide_sequences': peptides.reshape(-1, 1),
+            'precursor_charges': np.full((len(peptides), 1), precursor_charge),
+            'collision_energies': np.full((len(peptides), 1), collision_energy,
+                                          dtype=float),
+        }
+
+        irt = d_irt.predict({'peptide_sequences': inputs['peptide_sequences']},
+                            df_output=False, disable_progress_bar=disable_progress_bar)
+        # Prosit's iRT model has a single output, named `irt` by Koina and `iRT` here.
+        irt_values = np.asarray(list(irt.values())[0]).reshape(len(peptides), -1)
+        df_['iRT'] = irt_values[:, 0]
+
+        spectra = d_spectra.predict(inputs, df_output=False,
+                                    disable_progress_bar=disable_progress_bar)
+        intensities = np.asarray(spectra['intensities'])
+        annotations = np.asarray(spectra['annotation'])
+        # Prosit returns a fixed-width fragment vector, so the annotations are the same for
+        # every peptide and the first row can name the columns. That is checked rather than
+        # assumed: if it ever stopped holding, the intensities would silently land in the
+        # wrong columns.
+        if not (annotations == annotations[0]).all():
+            raise ValueError(
+                'Koina returned per-peptide fragment annotations that are not identical '
+                'across rows; add_prosit_koina assumes a fixed fragment vector and would '
+                'otherwise mislabel intensities.')
+        names = [_koina_ion_column(a) for a in annotations[0]]
+
+        for position, name in enumerate(names):
+            if name is None:
+                continue
+            values = intensities[:, position]
+            if (values > intensity_threshold).any():
+                df_[name] = values
+
+        arr.append(df_)
+
+    return pd.concat(arr)
+
+
 def sort_by_spectral_efficiency(df, threshold=0.05):
     """Sort by fraction of singly-charged y-ions above threshold. Note that
     Prosit fragmentation intensity predictions are normalized base-to-peak 

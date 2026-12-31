@@ -1,4 +1,4 @@
-this script is to make n-terminal barcodes:
+this script is to make c-terminal barcodes:
 
 you can submit to slurm with this command. Be sure to specify in the run.sh script where the `ms_barcoding.sif` image lives!
 sbatch run.sh run_103 --cores 8

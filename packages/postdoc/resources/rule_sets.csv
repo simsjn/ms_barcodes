@@ -1,0 +1,23 @@
+,Unnamed: 0_level_0,Unnamed: 1_level_0,run101_noDE_termK,run101_noDE_termK,run101_noDE_termK,run102_JS_rules_termK,run102_JS_rules_termK,run102_JS_rules_termK,run103_JS_rules_termR,run103_JS_rules_termR,run103_JS_rules_termR,chip162_termR,chip162_termR,chip162_termR,chip162_termK,chip162_termK,chip162_termK,pool0_termR,pool0_termR,pool0_termR,pool0_termK,pool0_termK,pool0_termK,RJ_noH_termR,RJ_noH_termR,RJ_noH_termR,RJ_noH_termK,RJ_noH_termK,RJ_noH_termK,RJ_no_H,RJ_no_H,RJ_no_H,RJ_noHnoF_termR,RJ_noHnoF_termR,RJ_noHnoF_termR,RJ_noHnoF_termK,RJ_noHnoF_termK,RJ_noHnoF_termK,RJ_filter,RJ_filter,RJ_filter,minimal,minimal,minimal,Egloff 2019,Egloff 2019,Egloff 2019,QSI_MS_shared_set,QSI_MS_shared_set,QSI_MS_shared_set
+1,aa,note,Nterm,middle,Cterm,Nterm,middle,Cterm,Nterm,middle,Cterm,Nterm,middle,Cterm,Nterm,middle,Cterm,Nterm,middle,Cterm,Nterm,middle,Cterm,Nterm,middle,Cterm,Nterm,middle,Cterm,Nterm,middle,Cterm,Nterm,middle,Cterm,Nterm,middle,Cterm,Nterm,middle,Cterm,Nterm,middle,Cterm,Nterm,middle,Cterm,Nterm,middle,Cterm
+2,E,,E,E,,E,E,,E,E,,E,E,,E,E,,E,E,,E,E,,E,E,,E,E,,E,E,,E,E,,E,E,,E,E,,E,E,,E,E,E,,,E
+3,A,,A,A,,A,A,,A,A,,A,A,,A,A,,A,A,,A,A,,A,A,,A,A,,A,A,,A,A,,A,A,,A,A,,A,A,,A,A,A,A,A,
+4,L,,L,L,,L,L,,L,L,,,,,,,,L,L,,L,L,,L,L,,L,L,,L,L,,L,L,,L,L,,L,L,,L,L,,L,L,L,L,L,
+5,V,,V,V,,V,V,,V,V,,V,V,,V,V,,V,V,,V,V,,V,V,,V,V,,V,V,,V,V,,V,V,,V,V,,V,V,,V,V,V,V,V,
+6,Y,,Y,Y,,Y,Y,,Y,Y,,,,,,,,Y,Y,,Y,Y,,Y,Y,,Y,Y,,Y,Y,,Y,Y,,Y,Y,,Y,Y,,Y,Y,,Y,Y,Y,Y,Y,
+7,G,,G,G,,G,G,,G,G,,G,G,,G,G,,G,G,,G,G,,G,G,,G,G,,G,G,,G,G,,G,G,,G,G,,G,G,,G,G,G,G,G,
+8,N,NG avoidance is in DESIGN metadata,N,N,,N,N,,N,N,,N,N,,N,N,,N,N,,N,N,,N,N,,N,N,,N,N,,N,N,,N,N,,N,N,,N,N,,N,N,N,N,N,
+9,S,,S,S,,S,S,,S,S,,S,S,,S,S,,S,S,,S,S,,S,S,,S,S,,S,S,,S,S,,S,S,,S,S,,S,S,,S,S,S,S,S,
+10,T,,T,T,,T,T,,T,T,,T,T,,T,T,,T,T,,T,T,,T,T,,T,T,,T,T,,T,T,,T,T,,T,T,,T,T,,T,T,T,T,T,
+11,D,,D,D,,D,D,,D,D,,D,D,,D,D,,D,D,,D,D,,D,D,,D,D,,D,D,,D,D,,D,D,,D,D,,D,D,,D,D,D,,,
+12,P,avoid next to cleavage site,,P,,,P,,,P,,,P,,,P,,,P,,,P,,,P,,,P,,,P,,,P,,,P,,,P,,,P,,P,P,P,,P,
+13,Q,avoid next to cleavage site,,Q,,,Q,,,Q,,,Q,,,Q,,,Q,,,Q,,,Q,,,Q,,,Q,,,Q,,,Q,,,Q,,,Q,,Q,Q,Q,Q,Q,
+14,F,"bulky hydrophobic, may disrupt protein",,,,,,,,,,,,,,,,,,,,,,F,F,,F,F,,F,F,,,,,,,,F,F,,F,F,,F,F,F,F,F,
+15,W,"bulky hydrophobic, may disrupt protein",,,,,,,,,,,,,,,,,,,,,,W,W,,W,W,,W,W,,W,W,,W,W,,W,W,,W,W,,W,W,W,,,
+16,H,"avoid, may be charged",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,H,H,,H,H,,,,,,,
+17,K,include 1 charge,,,K,,,K,,,,,,,,,K,,,,,,K,,,,,,K,,,K,,,,,,K,,,K,,,K,,,,,,
+18,R,include 1 charge,,,,,,,,,R,,,R,,,,,,R,,,,,,R,,,,,,,,,R,,,,,,,,,,,,,R,R,
+19,I,identical on MS to L,,I,,,,,,,,I,I,,I,I,,,,,,,,,,,,,,,,,,,,,,,,,,I,I,,,,,I,I,
+20,C,"avoid, can oxidize in storage",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,C,C,,,,,,,
+21,M,"avoid, can oxidize in storage",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,M,M,,,,,M,M,
+22,QSI Residues,Residues detected by QSI = FLYRIVM,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
