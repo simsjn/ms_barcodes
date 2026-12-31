@@ -343,19 +343,52 @@ def plot_elution_density(df, color_by = 'Oligomer', palette = 'colorblind', show
 
 
 
+#: Empirical Stokes radii of the gel-filtration standards, in nm, keyed by a distinctive piece
+#: of each deposited PDB filename. Paired by identity rather than by rank: the previous version
+#: sorted the computed and empirical radii independently, which silently mispairs two standards
+#: whenever a computed radius puts them out of order.
+SEC_STANDARD_RADII_NM = {
+    'Thryoglobulin': 8.6,     # 7B75, 669 kDa
+    'ferritin': 6.1,          # 3RGD, 440 kDa
+    'Aldolase': 4.8,          # 7VDC, 158 kDa
+    'Conalbulmin': 3.64,      # 1AIV, 75 kDa
+    'Ovalbumin': 2.8,         # 1UHG, 44 kDa
+    'CarbonicAnhydrase': 2.01,  # 1KOP, 29 kDa
+    'RNAseA': 1.75,           # 1FS3, 13.7 kDa
+    'Aprotinin': 1.35,        # 3LDJ, 6.5 kDa
+}
+
+
 def plot_standards(pdb_dir=None):
     if pdb_dir is None:
         # The eight SEC calibration standards, deposited as PDB models alongside the
         # calibration measurements. The trailing separator is what the glob below expects.
         pdb_dir = f"{paths.find('validation/sec_standards')}/"
-    test_files = glob.glob(f'{pdb_dir}*pdb')
-    y_vals = []
+    test_files = sorted(glob.glob(f'{pdb_dir}*pdb'))
+
+    pairs = []
     for i in test_files:
-        y_vals.append(get_radius(i)[0]/10)
-        print(f"{i.split('/')[-1].split('.')[0]} : {get_radius(i)[0]/10}")
-    y_vals.sort()
-    x_vals = [8.6, 6.1, 4.8, 3.64, 2.8, 2.01, 1.75, 1.35]
-    x_vals.sort()
+        stem = i.split('/')[-1]
+        matches = [k for k in SEC_STANDARD_RADII_NM if k.lower() in stem.lower()]
+        if len(matches) != 1:
+            raise ValueError(
+                f'cannot identify the SEC standard in {stem!r}: matched {matches}. '
+                f'Expected exactly one of {sorted(SEC_STANDARD_RADII_NM)}.')
+        computed = get_radius(i)[0] / 10
+        pairs.append((SEC_STANDARD_RADII_NM[matches[0]], computed, stem))
+        print(f"{stem.split('.')[0]} : {computed}")
+
+    missing_std = set(SEC_STANDARD_RADII_NM) - {
+        k for k in SEC_STANDARD_RADII_NM
+        for _, _, stem in pairs if k.lower() in stem.lower()}
+    if missing_std:
+        raise ValueError(
+            f'no PDB model found for SEC standard(s) {sorted(missing_std)} in {pdb_dir}; '
+            'the calibration needs all eight.')
+
+    pairs.sort()
+    x_vals = [empirical for empirical, _, _ in pairs]
+    y_vals = [computed for _, computed, _ in pairs]
 
     regression = stats.linregress(x_vals, y_vals)
 
