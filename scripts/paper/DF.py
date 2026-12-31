@@ -6,6 +6,7 @@ from matplotlib.gridspec import GridSpec
 
 from ..utils import dont_print, dont_warn, save_figma_svg, add_ransac
 from .common import *
+from . import paths  # resolves the deposited data; see scripts/paper/paths.py
 
 fig2_xlim = [7, 20]
 fig2_xlim_zoom = [12, 20]
@@ -352,7 +353,7 @@ def beta_barrel_sec_example(save_path='paper/figures/beta_barrels/example_sec',
 
 
 def beta_convert_old_ids():
-    (pd.read_csv('datasets/kim_et_al_2023/design_tracker_ids.csv')
+    (pd.read_csv(paths.find('datasets/kim_et_al_2023/design_tracker_ids.csv'))
     .rename(columns={'NAME': 'pdb_file', 'ID': 'dk_index_publication', 
                     'Design Tracker plasmid id': 'design_tracker_id'})
     .assign(dk_index_pdbfile=lambda x: x['pdb_file'].str.extract('^(\d\d\d)')[0].astype(int))
@@ -645,7 +646,7 @@ def make_beta_fold_distribution_legend():
 
 
 def bwlm_summarize_library(dataset_75, figsize=(150*px, 150*px)):
-    radius_info = (pd.read_csv('design/radii.csv')
+    radius_info = (pd.read_csv(paths.find('design/radii.csv'))
     .rename(columns={'sequence': 'design'})
     [['design', 'rad_hydro']]
     )
@@ -715,7 +716,7 @@ def load_bwlm_calibrated(dataset_75, dataset_200):
     hydrodynamic radius.
     """
     # load pre-computed hydrodynamic radius (based on design model)
-    df_rad = pd.read_csv('design/radii.csv')
+    df_rad = pd.read_csv(paths.find('design/radii.csv'))
     design_info = (dataset_75['chip_designs']
         [['design_name', 'design']].drop_duplicates())
     
@@ -813,7 +814,8 @@ def bwlm_calibrated_scatter(dataset_75, dataset_200):
 def load_bwlm_backbone_stats(dataset_75, dataset_200, min_backbones=5):
     df_cal = load_bwlm_calibrated(dataset_75, dataset_200)
     #df_defect = pd.read_csv('figures/DF/pdb_export/debug_defect.csv')
-    df_defect = pd.read_csv('validation/26_28_UWPR_chip176_BWLM/pdb_export/debug_defect.csv')
+    df_defect = pd.read_csv(paths.find(
+        'validation/26_28_UWPR_chip176_BWLM/pdb_export/debug_defect.csv'))
     not_crap = df_defect.query('~crap')['design_name'].pipe(list)
 
     # 99% of designs are in NGS, so don't filter for simplicity

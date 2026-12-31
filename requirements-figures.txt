@@ -1,0 +1,37 @@
+# Packages needed to regenerate the paper's figures with make_figures.py.
+#
+# This is a smaller set than apptainers/ms_barcoding.yaml, which also covers the raw-file
+# pipelines: openms and proteowizard are not needed here, and they are the parts that will
+# not build on macOS. The versions below are the ones the figure scripts were last run
+# against end to end.
+#
+#   python -m venv .venv && . .venv/bin/activate
+#   pip install -r requirements-figures.txt
+#
+# Two version boundaries were found while running the figures, and the code was made to
+# work either side of both, so no upper pin is needed:
+#   * matplotlib renamed Legend.legendHandles to legend_handles in 3.7 and removed the old
+#     name in 3.9 (scripts/utils.py).
+#   * DataFrame.unstack() only accepts sort= from pandas 2.1, and True is what every
+#     earlier version did anyway, so the keyword was dropped.
+
+biopython==1.85
+joblib
+matplotlib==3.9.4
+natsort
+numpy==1.26.4
+openpyxl
+pandas==1.5.3
+parse
+pdbreader
+pycorn
+python-slugify
+scikit-learn==1.6.1
+scipy==1.13.1
+seaborn==0.13.2
+tqdm
+xarray
+
+# only if you also want to run the notebook itself
+# jupyter
+# nbconvert

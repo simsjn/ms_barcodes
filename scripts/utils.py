@@ -226,7 +226,8 @@ def jointplot_groups(df, x, y, groupby, **kwargs):
         
     leg = g.ax_joint.legend()
     leg.set_title(groupby)
-    for lh in leg.legendHandles: 
+    # legendHandles was renamed legend_handles in matplotlib 3.7 and removed in 3.9
+    for lh in getattr(leg, 'legend_handles', None) or leg.legendHandles:
         lh.set_alpha(1)
     return g
 

@@ -255,21 +255,29 @@ def plot_validation_of_radius_calculation():
     fig, ax = plt.subplots(figsize = (3,3))
     with paper_context():
         pdb_dir = f"{paths.find('validation/sec_standards')}/"
-        test_files = glob.glob(f'{pdb_dir}*pdb')
-        y_vals = []
-        for i in test_files:
-            y_vals.append(get_radius(i)[0]/10)
-            print(f"{i.split('/')[-1].split('.')[0]} : {get_radius(i)[0]/10}")
-        y_vals.sort()
-        x_vals = [8.6, 6.1, 4.8, 3.64, 2.8, 2.01, 1.75, 1.35]
-        x_vals.sort()
+        # Each standard is matched to its published radius by name. Sorting the two
+        # lists independently, as this did before, pairs them by rank instead, which is
+        # only right while the calculated radii happen to rank the eight standards the
+        # same way the empirical ones do.
+        pairs = []
+        for i in sorted(glob.glob(f'{pdb_dir}*pdb')):
+            stem = i.split('/')[-1]
+            match = [k for k in SEC_STANDARD_RADII_NM if k.lower() in stem.lower()]
+            if len(match) != 1:
+                raise ValueError(f'cannot identify the SEC standard in {stem!r}: {match}')
+            calculated = get_radius(i)[0]/10
+            print(f"{stem.split('.')[0]} : {calculated}")
+            pairs.append((SEC_STANDARD_RADII_NM[match[0]], calculated))
+        pairs.sort()
+        x_vals = [empirical for empirical, _ in pairs]
+        y_vals = [calculated for _, calculated in pairs]
         regression = scistats.linregress(x_vals, y_vals)
         #with paper_context():
         x_reg = np.arange(1,9.05, 0.05)
         y_reg = x_reg*regression[0] + regression[1]
         sns.scatterplot(ax = ax, x=x_vals, y=y_vals, s=20)
         sns.lineplot(ax = ax, x=x_reg, y=y_reg, color = '#5e5e5e', linewidth = 1, linestyle = '--')
-        ax.set(title = f'Calculated vs empiric hydrodynamic radius \n $r^2$ = {np.around(regression[2]**2, 2)}\n slope = {np.around(regression[0]**2, 2)}\n intercept = {np.around(regression[1]**2, 2)}',
+        ax.set(title = f'Calculated vs empiric hydrodynamic radius \n $r^2$ = {np.around(regression[2]**2, 2)}\n slope = {np.around(regression[0], 2)}\n intercept = {np.around(regression[1], 2)}',
                xlabel = 'Empiric stokes radius (nm)',
                ylabel = 'Calculated stokes radius (nm)')
     return fig, ax

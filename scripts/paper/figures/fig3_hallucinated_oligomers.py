@@ -581,7 +581,7 @@ def make_stacked_barplot(df, title = 'Predicted elution', leg_title = 'Elution i
     fig, ax = plt.subplots(figsize = (3,2))
     with paper_context():
         elution_expected_barplot = df.groupby(group_var)[categorical].value_counts(normalize=True)
-        pdf = elution_expected_barplot.unstack(sort=True)
+        pdf = elution_expected_barplot.unstack()  # sort=True is the default in every pandas version
         pdf.columns = pd.CategoricalIndex(pdf.columns.values, 
                                          ordered=True, 
                                          categories=[1,0])
@@ -664,7 +664,7 @@ def make_stacked_barplot(df, title = 'Predicted elution', leg_title = 'Elution i
     fig, ax = plt.subplots(figsize = (3,2))
     with paper_context():
         elution_expected_barplot = df.groupby(group_var)[categorical].value_counts(normalize=True)
-        pdf = elution_expected_barplot.unstack(sort=True)
+        pdf = elution_expected_barplot.unstack()  # sort=True is the default in every pandas version
         pdf.columns = pd.CategoricalIndex(pdf.columns.values, 
                                          ordered=True, 
                                          categories=[1,0])
