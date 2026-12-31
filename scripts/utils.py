@@ -821,6 +821,7 @@ def normalize_column_names(df):
 
 
 def read_fasta(f, as_df=False):
+    f = str(f)  # accepts a pathlib.Path, which paths.find returns
     if f.endswith('.gz'):
         fh = gzip.open(f)
         txt = fh.read().decode()
