@@ -24,6 +24,10 @@ The use of peptide barcoding technology enables the characterization of large li
 
 - [Installation](#installation)
 - [Usage](#usage)
+- [Reproducing the paper's figures](#reproducing-the-papers-figures)
+- [Data](#data)
+- [Citing](#citing)
+- [License](#license)
 
 ---
 
@@ -69,3 +73,58 @@ Build the `ms_barcoding` apptainer: `apptainer build ms_barcoding.sif ms_barcodi
 ## Usage
 
 Barcode generation, library generation, NGS analysis, and DIA analysis examples can be found in `pipelines/`
+
+---
+
+## Reproducing the paper's figures
+
+The figures come from `MS_barcode_data_processing.ipynb`. The same code is also split by
+figure into standalone scripts, so Jupyter is not needed:
+
+```bash
+python -m venv .venv && . .venv/bin/activate
+pip install -r requirements-figures.txt
+
+# the Zenodo archives below, unpacked into one directory
+export MS_BARCODES_DATA=/path/to/unpacked/deposit
+
+python make_figures.py --list          # what each script draws
+python make_figures.py                 # every figure
+python make_figures.py fig3 fig5       # or just these
+```
+
+Panels are written to `figures/<script>/<panel>.png` at 300 dpi. Set `MS_BARCODES_FIGURES`
+to put them somewhere else. The archives can be unpacked side by side or merged into one
+tree; `scripts/paper/paths.py` resolves either layout, and says what it looked for when a
+file is missing.
+
+`requirements-figures.txt` is deliberately smaller than `apptainers/ms_barcoding.yaml`: the
+figures need neither OpenMS nor ProteoWizard, and they need pandas 2.1 or newer, whereas
+barcode generation pins `pandas<2` for `koinapy`. Keep the two environments separate.
+
+See `scripts/paper/figures/README.md` for which script draws which figure.
+
+---
+
+## Data
+
+| what | where |
+| --- | --- |
+| Processed data for every figure | Zenodo [10.5281/zenodo.24738976](https://doi.org/10.5281/zenodo.24738976) |
+| Raw mass spectrometry data | ProteomeXchange PXD059224 |
+| Raw sequencing data | NCBI SRA PRJNA1255388 |
+
+The barcode libraries themselves are in `barcode_libraries/` and need no download.
+
+---
+
+## Citing
+
+Please cite the paper, and this repository by the DOI of the release you used.
+`CITATION.cff` carries the metadata, and GitHub's "Cite this repository" link renders it.
+
+---
+
+## License
+
+MIT — see [LICENSE](LICENSE).

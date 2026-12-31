@@ -33,9 +33,16 @@ connection = {'cursor': None}
 def connect(reconnect=False):
     """Connect to database.
     """
+    import os
     import pymssql
     if connection['cursor'] is None or reconnect:
-        conn = pymssql.connect(server='akta-sql', user='akta', password='akta')
+        # The AKTA chromatography database is an internal IPD host, reachable only from
+        # inside that network. Its credentials are read from the environment rather than
+        # written here, so this file carries none.
+        conn = pymssql.connect(
+            server=os.environ.get('AKTA_DB_SERVER', 'akta-sql'),
+            user=os.environ.get('AKTA_DB_USER', 'akta'),
+            password=os.environ.get('AKTA_DB_PASSWORD', ''))
         connection['cursor'] = conn.cursor()
     return connection['cursor']
 

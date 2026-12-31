@@ -1,0 +1,39 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite both the paper and this software release."
+title: "ms_barcodes: barcode design and SEC-MS analysis for peptide-barcoded protein libraries"
+abstract: >-
+  Code to design peptide barcode libraries, link barcodes to designed protein sequences at
+  oligo synthesis, evaluate library coverage by NGS, process DIA mass spectrometry data, and
+  reproduce the figures of Sims, Feldman et al.
+type: software
+license: MIT
+repository-code: "https://github.com/simsjn/ms_barcodes"
+version: 1.0.0
+authors:
+  - family-names: Sims
+    given-names: Jeremiah N.
+    orcid: "https://orcid.org/0000-0002-0479-0367"
+  - family-names: Feldman
+    given-names: David
+  - family-names: MacCoss
+    given-names: Michael J.
+    orcid: "https://orcid.org/0000-0003-1853-0256"
+  - family-names: Baker
+    given-names: David
+    orcid: "https://orcid.org/0000-0001-7896-6217"
+preferred-citation:
+  type: article
+  title: >-
+    Massively parallel assessment of designed protein solution properties using mass
+    spectrometry and peptide barcoding
+  doi: "10.1101/2025.02.24.639402"
+  year: 2025
+  authors:
+    - family-names: Sims
+      given-names: Jeremiah N.
+    - family-names: Feldman
+      given-names: David
+    - family-names: MacCoss
+      given-names: Michael J.
+    - family-names: Baker
+      given-names: David
