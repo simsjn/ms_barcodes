@@ -194,8 +194,8 @@ def plot_combinded_BWLM_elution(figsize = (8/2.5,4/2.5)):
         
         # creating upper and lower bounds of good designs based on bootstrapped 95% CI of the standard curve
         # standard curve created by running known sizing standards on S75 and S200 prior to library
-        A_x, A_y, A_upper, A_lower = get_regression(A_control, y_param='root_neg_log_Kav_s75', CI=0.95, x_range=[A['rad_hydro'].min(), switch])
-        B_x, B_y, B_upper, B_lower = get_regression(B_control, y_param='root_neg_log_Kav_s200', CI=0.95, x_range=[switch, B['rad_hydro'].max()])
+        A_x, A_y, A_upper, A_lower = get_regression(A_control, y_param='root_neg_log_Kav_s75', CI=0.95, x_range=[A['rad_hydro'].min(), switch], controls=controls)
+        B_x, B_y, B_upper, B_lower = get_regression(B_control, y_param='root_neg_log_Kav_s200', CI=0.95, x_range=[switch, B['rad_hydro'].max()], controls=controls)
     
     
         # For each designed symmetry, plotting S75 elution vs computed hydrodynamic radius

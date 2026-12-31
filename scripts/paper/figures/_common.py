@@ -51,7 +51,13 @@ def retention_to_radius(rnlKav, m, b):
     return (rnlKav - b)/m
 # [notebook cell 4]
 
-def get_regression(df, x_param='rad_hydro', y_param='root_neg_log_Kav_s200', CI  = 0.95, x_range = None):
+def get_regression(df, x_param='rad_hydro', y_param='root_neg_log_Kav_s200', CI  = 0.95, x_range = None, controls=None):
+    # `controls` was a global in the notebook, defined further down than this
+    # definition; it is a parameter now so the figure scripts can pass it. Note that
+    # the fit uses `controls`, not `df`: `df` only supplies the default x_range, and
+    # both callers pass x_range explicitly. That is the notebook's behaviour, kept.
+    if controls is None:
+        raise TypeError('get_regression needs the controls table; pass controls=')
     x = controls[x_param]
     y = controls[y_param]
     if x_range == None:
