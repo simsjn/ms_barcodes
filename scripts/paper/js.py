@@ -1,8 +1,7 @@
 import os, sys, glob
-sys.path.append('/home/simsjn/flycodes/ms-barcodes')
 from Bio.SeqUtils.ProtParam import ProteinAnalysis
-from ms_barcodes.interactive import *
-from ms_barcodes.scripts.get_hydrodynamic_radius import *
+from ..interactive import *
+from ..get_hydrodynamic_radius import *
 from scipy import stats
 import pdbreader
 from pylab import *
@@ -14,15 +13,18 @@ sns.set_theme(context='paper',
               style='ticks',
               rc={'axes.spines.right':False, 'axes.spines.top':False})
 
-from ms_barcodes.paper.common import *
+from .common import *
+from . import paths
 
 def plot_barcode_2d_space(save = False):
-    barcodes = pd.read_csv('/home/simsjn/flycodes/helpful_info/barcode_libraries/cterm/barcoded_vector_libraries/pT29_01-05/barcodes.csv')
+    barcodes = pd.read_csv(paths.REPO_ROOT
+                           / 'barcode_libraries/barcoded_vectors'
+                           / 'C_terminal_barcode_library.csv')
     with paper_context():
         g = sns.jointplot(height = 4, ratio = 5, data = barcodes.rename(columns = {'mz': 'barcode MS1 m/z', 
                                                         'iRT' : 'Integrated retention time, iRT'}), x='barcode MS1 m/z', y='Integrated retention time, iRT', alpha = 0.8, palette='colorblind', kind='hex')
         if save == True:
-            g.savefig('/home/simsjn/flycodes/ms-barcodes/ms_barcodes/paper/figures/fig1/1b_barcode_mz_iRT_space.svg')
+            g.savefig(paths.figure_path('fig1/1b_barcode_mz_iRT_space.svg'))
 
 
 
@@ -341,7 +343,9 @@ def plot_elution_density(df, color_by = 'Oligomer', palette = 'colorblind', show
 
 
 
-def plot_standards(pdb_dir = '/projects/ms/sec/standards_pdb/'):
+def plot_standards(pdb_dir=None):
+    if pdb_dir is None:
+        paths.missing('standards_pdb')
     test_files = glob.glob(f'{pdb_dir}*pdb')
     y_vals = []
     for i in test_files:
@@ -378,9 +382,11 @@ def aggregate_BWLM_consensus_information(dataset):
         
     chains = pd.DataFrame(columns = ['backbone', 'pdb_path', 'n_chains', 'rad_hydro', 'rad_gyr'])
     try:
-        backbones = glob('/projects/ms/paper/design/BWLM_designs/AF2_hallucinated_bbs/pdbs/x*/*pdb')
+        backbones = [str(p) for p in paths.find_all(
+            'design/26_28_UWPR_chip176_BWLM/test_set_AF2_hallucinated/pdbs/x*/*pdb')]
     except:
-        backbones = glob('/net/scratch/simsjn/0_legacy_ms_barcoding/paper/design/BWLM_designs/AF2_hallucinated_bbs/pdbs/x*/*pdb')
+        backbones = [str(p) for p in paths.find_all(
+            'design/26_28_UWPR_chip176_BWLM/test_set_AF2_hallucinated/pdbs/x*/*pdb')]
         
     for pdb_file in tqdm(backbones):
         name = pdb_file.split('/')[-1][:-4]
@@ -390,9 +396,10 @@ def aggregate_BWLM_consensus_information(dataset):
     
     # analysis done be BWLM, DF, and later, JNS
     df1 = dataset['sec_consensus_metrics'].copy() #pd.read_csv('/projects/ms/analysis/28_UWPR_chip176_BWLM_S200/process/sec_consensus_metrics.csv')
-    df2 = pd.read_csv('/projects/ms/analysis/26_UWPR_chip176_BWLM/process/designs.csv')[['design_name', 'pdb_file']].drop_duplicates()
-    df3 = pd.read_csv('/home/bwicky/af2/hallucination/production/DF_pooled_assay/selected_protparam.csv')
-    df4 = pd.read_csv('/home/dfeldman/flycodes/chip_orders/chip176_designs.csv.gz')
+    df2 = pd.read_csv(paths.find('datasets/26_UWPR_chip176_BWLM/designs.csv'))[['design_name', 'pdb_file']].drop_duplicates()
+    df3 = pd.read_csv(paths.missing('selected_protparam'))
+    df4 = pd.read_csv(paths.find(
+        'validation/26_28_UWPR_chip176_BWLM/chip176_designs.csv.gz'))
     df = df1.merge(df2, left_on='design_name', right_on='design_name')
     df = df.merge(df3, left_on='pdb_file', right_on='Name')
     df4['exp_aa'] = df4.apply(lambda z: 'MSG' + z['assembly'] + 'SGSGHHHHHH',axis=1)
@@ -402,13 +409,9 @@ def aggregate_BWLM_consensus_information(dataset):
     df4['tag_mean_length'] = df4.groupby('design_name')['tag_length_nm'].transform('mean')
     df = df.merge(df4[['design_name', 'design_mean_MW', 'oligo_mw', 'tag_mean_length']]).drop_duplicates('design_name').reset_index(drop=True)
     
-    #if column == 'S75':
-    try:
-        bwlm_metrics = pd.read_csv('/projects/ms/analysis/26_UWPR_chip176_BWLM/metrics/merged_data.csv')
-    except:
-        bwlm_metrics = pd.read_csv('/net/scratch/simsjn/0_legacy_ms_barcoding/analysis/26_UWPR_chip176_BWLM/metrics/merged_data.csv')
-    #else:
-        #bwlm_metrics = pd.read_csv('/projects/ms/analysis/26_UWPR_chip176_BWLM/metrics/merged_data.csv')
+    # The original read this from two cluster locations, falling back from one to the other;
+    # both held the published Wicky et al. 2022 metrics, which are in the deposit.
+    bwlm_metrics = pd.read_csv(paths.find('datasets/wicky_et_al_2022/merged_data.csv'))
         
     bwlm_metrics['backbone'] = bwlm_metrics.apply(lambda z: z['design_name_original'][:z['design_name_original'].rfind('_')], axis=1)
     bwlm_metrics = bwlm_metrics.merge(chains, on='backbone') 

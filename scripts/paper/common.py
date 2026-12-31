@@ -18,7 +18,7 @@ from ..pdb_tools import parse_pdb_sequences
 from ..utils import (csv_frame, dont_print, normalize_column_names, read_fasta,
                      set_cwd, extract_matches_from_tar_gz)
 
-sys.path.append('/net/scratch/simsjn/ms/paper')
+from . import paths  # resolves the deposited data; see scripts/paper/paths.py
 
 # Figma font sizes are in pixels! not points (factor of 72/96 = 0.75)
 
@@ -162,7 +162,8 @@ def load_dataset(alias):
             else:
                 continue
         else:
-            optimize_dir = glob.glob('/projects/ms/paper/datasets/30_ms_barcoding_optimization/0*')
+            optimize_dir = [str(p) for p in paths.find_all(
+                'datasets/30_ms_barcoding_optimization/0*')]
             optimize_dir.sort()
             dataset = load_optimization_datasets(optimize_dir)
             return dataset
@@ -187,14 +188,16 @@ def load_dataset(alias):
     elif 'cages' in dataset_name:
         search = 'datasets/ngs/23_CR_cages/results/*csv'
     elif 'Tetrahedr' in dataset_name:
-        search = '/net/scratch/simsjn/ngs_processing/HE_cages/old/results/HE_Tetrahedra.matched.csv'
+        search = str(paths.find(
+            'datasets/31_HE_Tetrahedra/ngs/results/HE_Tetrahedra.matched.csv'))
     dataset['matched_ngs'] = csv_frame(search)
     dataset['purity'] = csv_frame('/'.join(search.split('/')[:-2]) + '/figures/barcode_purity.csv')
 
     # dataset-specific tables
     if dataset_name == '01_UWPR_beta_barrels':
         dataset['chip_designs'] = pd.read_csv('design/pool4_beta_barrels.csv')
-        dataset['designs'] = pd.read_csv('/home/simsjn/flycodes/ms-barcodes/ms_barcodes/paper/beta_barrel_designs_w_radii.csv')
+        dataset['designs'] = pd.read_csv(paths.find(
+            'datasets/01_UWPR_beta_barrels/beta_barrel_designs_w_radii.csv'))
         add_extra_beta_barrel_tables(dataset)
         
     if dataset_name == '05_UWPR_rolls':
@@ -233,8 +236,11 @@ def load_dataset(alias):
         dataset['designs'] = pd.read_csv('datasets/23_UWPR_CR_cages/complete_designs.csv')
     
     if dataset_name == '31_HE_Tetrahedra':
-        dataset['mass_photometry'] = load_mass_photometry_data(glob.glob('/net/expdata/RefeynMP/simsjn/20240429_HE_cages/HE_cages_validation/*csv'))
-        dataset['mass_photometry_summary'] = process_mp_summary(mp_summary_to_df('/net/expdata/RefeynMP/simsjn/20240429_HE_cages/HE_cages_validation/RESULTS.txt'))
+        dataset['mass_photometry'] = load_mass_photometry_data(
+            [str(p) for p in paths.find_all(
+                'validation/31_HE_Tetrahedra/mass_photometry/*csv')])
+        dataset['mass_photometry_summary'] = process_mp_summary(mp_summary_to_df(
+            str(paths.find('validation/31_HE_Tetrahedra/mass_photometry/RESULTS.txt'))))
 
     return dataset
 

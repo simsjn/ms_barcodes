@@ -15,25 +15,46 @@ instrument files, and `scripts/paper/` analyses the result.
 | `symmetry.py`, `pdb_tools.py`, `utils.py`, `interactive.py` | Structure handling and general helpers |
 | `get_hydrodynamic_radius.py` | Predicted hydrodynamic radius, for the SEC elution-volume calibration |
 
-## These scripts will not run unchanged
+## Running these scripts
 
-They carry **20 absolute paths into the IPD cluster filesystem**, which exist nowhere else:
+They no longer carry absolute paths into the Institute for Protein Design filesystem. Every input
+is resolved by `paper/paths.py` against a local copy of the published data.
 
-| Root | Occurrences |
-| --- | --- |
-| `/projects/ms` | 7 |
-| `/net/scratch` | 5 |
-| `/home/simsjn` | 4 |
-| `/net/expdata` | 2 |
-| `/home/bwicky`, `/home/dfeldman` | 1 each |
+1. Download the archives from Zenodo DOI **10.5281/zenodo.24738976** and unpack them into one
+   directory. Each archive unpacks into its own folder (`ms_barcodes_core/`,
+   `ms_barcodes_31_HE_tetrahedra/`, and so on). You may leave them that way or merge them;
+   `paths.find` searches both layouts.
+2. Point the scripts at it:
 
-They are in `paper/common.py` (6), `paper/js.py` (13) and `paper/data_processing.py` (1), and
-include `sys.path.append` calls at the top of `common.py`, `data_processing.py` and `js.py` that
-must point at this directory.
+       export MS_BARCODES_DATA=/path/to/that/directory
 
-Repoint them at a local copy of the deposited data before running anything. The data is on Zenodo
-under DOI 10.5281/zenodo.24738976, and its `README.md` carries a table mapping each path to the
-file in the deposit that replaces it.
+   Unset, it defaults to a `data/` directory beside this repository.
+3. Figures are written under `figures/` in the working directory, or `MS_BARCODES_FIGURES`.
 
-This is a snapshot of analysis code as it ran, not a portable package. It is published because
-the paper's figures should be auditable, not because it runs out of the box.
+`paths.find` raises with the path it tried and the deposit's DOI when something is missing, so a
+wrong `MS_BARCODES_DATA` says so immediately instead of failing deep inside a plotting call.
+
+### Two inputs are not in the deposit
+
+Two files the original code read are absent from the published record, and the figure code that
+needs them says so rather than failing obscurely:
+
+- **PDB models of the SEC calibration standards** (`/projects/ms/sec/standards_pdb/`), used only
+  by `js.plot_standards` to draw the standards on the calibration curve. The calibration
+  measurements themselves are in `validation/sec_standards/`.
+- **`selected_protparam.csv`** from the AF2 hallucination pipeline, read when assembling the
+  hallucinated-oligomer panel.
+
+Everything else runs from the deposit.
+
+### What changed from the version that ran on the cluster
+
+- The 20 absolute paths are resolved through `paths.find` / `paths.find_all`.
+- `js.py` imported a package named `ms_barcodes`, which existed only as a directory added to
+  `sys.path` on the cluster; its imports now use this repository's layout, and `scripts/` and
+  `scripts/paper/` have `__init__.py` files so they import as packages.
+- Figure output goes to a relative directory instead of a home directory.
+- Three `sys.path.append` calls pointing into `/net/scratch` and `/home/simsjn` are gone.
+
+The analysis itself is untouched: the same tables are read, in the same order, and no computation
+was altered.

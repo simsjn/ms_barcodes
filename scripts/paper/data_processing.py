@@ -18,7 +18,7 @@ from ..pdb_tools import parse_pdb_sequences
 from ..utils import (csv_frame, dont_print, normalize_column_names, read_fasta,
                      set_cwd, extract_matches_from_tar_gz)
 
-sys.path.append('/net/scratch/simsjn/ms/flycodes_repo')
+from . import paths  # resolves the deposited data; see scripts/paper/paths.py
 
 # Figma font sizes are in pixels! not points (factor of 72/96 = 0.75)
 
