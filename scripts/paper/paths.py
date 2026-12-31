@@ -48,7 +48,7 @@ def find(relative, required=True):
 
     `relative` is the path as it appears inside an archive, below the archive's own top-level
     folder - for example 'datasets/01_UWPR_beta_barrels/sec_consensus_metrics.csv'. It may
-    contain shell globs.
+    contain shell globs, `**` included: matching is recursive.
 
     Searched in order: directly under DATA_ROOT, then one level down (the per-archive folders).
     Returns the single match, or the first of several sorted lexically. With required=False,
@@ -56,7 +56,7 @@ def find(relative, required=True):
     """
     patterns = [str(DATA_ROOT / relative), str(DATA_ROOT / '*' / relative)]
     for pattern in patterns:
-        hits = sorted(glob(pattern))
+        hits = sorted(glob(pattern, recursive=True))
         if hits:
             return Path(hits[0])
     if not required:
@@ -69,8 +69,8 @@ def find(relative, required=True):
 
 def find_all(relative, required=True):
     """Like `find`, but returns every match, sorted. Use for glob patterns over many files."""
-    hits = sorted(glob(str(DATA_ROOT / relative))) \
-        or sorted(glob(str(DATA_ROOT / '*' / relative)))
+    hits = sorted(glob(str(DATA_ROOT / relative), recursive=True)) \
+        or sorted(glob(str(DATA_ROOT / '*' / relative), recursive=True))
     if not hits and required:
         raise FileNotFoundError(
             f'nothing matched {relative} under {DATA_ROOT}.\n'

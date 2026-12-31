@@ -1,3 +1,16 @@
+"""Superseded copy of the paper's data-loading and plotting helpers.
+
+data_processing.py is the current version of this module and the one the notebook uses:
+MS_barcode_data_processing.ipynb imports it last, so its load_dataset shadows the one here.
+The two differ mainly in where they look for data - the paths below still refer to the IPD
+cluster's old date-stamped layout (validation/20231215/, design/chip137.csv), which the Zenodo
+deposit reorganized by library (validation/05_UWPR_rolls/, design/05_UWPR_rolls/chip137.csv).
+Those stale paths have been left as they were rather than remapped, because the figures in the
+paper came from data_processing.py; this file is kept for provenance.
+
+js.py and DF.py still star-import this module for its plotting helpers, which do not read files.
+"""
+
 import glob
 import os, sys
 import re

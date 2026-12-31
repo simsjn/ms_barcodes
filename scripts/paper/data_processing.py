@@ -151,18 +151,18 @@ def load_dataset(alias):
     dataset = {}
     for table in tables:
         if (dataset_name != '30_ms_barcoding_optimization') & (dataset_name != '31_HE_Tetrahedra'):
-            dataset[table] = pd.read_csv(f'datasets/{dataset_name}/{table}.csv')
+            dataset[table] = pd.read_csv(paths.find(f'datasets/{dataset_name}/{table}.csv'))
         elif dataset_name == '31_HE_Tetrahedra':
             if table == 'designs':
-                dataset[table] = pd.read_csv(f'datasets/{dataset_name}/{table}.csv')
+                dataset[table] = pd.read_csv(paths.find(f'datasets/{dataset_name}/{table}.csv'))
             elif table == 'intensities':
-                dataset[table] = process_DIA(f'datasets/{dataset_name}/{table}.csv')
+                dataset[table] = process_DIA(paths.find(f'datasets/{dataset_name}/{table}.csv'))
             elif table == 'samples':
-                dataset[table] = pd.read_csv(f'datasets/{dataset_name}/{table}.csv')
+                dataset[table] = pd.read_csv(paths.find(f'datasets/{dataset_name}/{table}.csv'))
             else:
                 continue
         else:
-            optimize_dir = glob.glob('datasets/30_ms_barcoding_optimization/*')
+            optimize_dir = [str(q) for q in paths.find_all('datasets/30_ms_barcoding_optimization/*')]
             optimize_dir.sort()
             dataset = load_optimization_datasets(optimize_dir)
             return dataset
@@ -170,70 +170,73 @@ def load_dataset(alias):
     
     # AF2 predictions
     name_info = dataset['designs'][['design_name', 'pdb_file']].drop_duplicates()
-    dataset['prediction'] = (pd.read_csv('design/predict.csv')
+    dataset['prediction'] = (pd.read_csv(paths.find('design/predict.csv'))
     .drop_duplicates('sequence')
     .merge(name_info, how='inner')
     [['design_name', 'pae', 'plddt', 'rmsd']]
     )
 
     # NGS data
-    search = f'datasets/{dataset_name}/ngs/results/*csv'
-
-    dataset['matched_ngs'] = csv_frame(search)
-    dataset['purity'] = csv_frame('/'.join(search.split('/')[:-2]) + '/figures/barcode_purity.csv')
+    dataset['matched_ngs'] = csv_frame(
+        [str(q) for q in paths.find_all(f'datasets/{dataset_name}/ngs/results/*csv')])
+    dataset['purity'] = csv_frame(
+        str(paths.find(f'datasets/{dataset_name}/ngs/figures/barcode_purity.csv')))
 
     # dataset-specific tables
     if dataset_name == '01_UWPR_beta_barrels':
-        dataset['chip_designs'] = pd.read_csv('design/01_UWPR_beta_barrels/pool4_beta_barrels.csv')
-        dataset['designs'] = pd.read_csv('datasets/01_UWPR_beta_barrels/beta_barrel_designs_w_radii.csv')
+        dataset['chip_designs'] = pd.read_csv(paths.find('design/01_UWPR_beta_barrels/pool4_beta_barrels.csv'))
+        dataset['designs'] = pd.read_csv(paths.find('datasets/01_UWPR_beta_barrels/beta_barrel_designs_w_radii.csv'))
         add_extra_beta_barrel_tables(dataset)
         
     if dataset_name == '05_UWPR_rolls':
-        dataset['chip_designs'] = pd.read_csv('design/05_UWPR_rolls/chip137.csv')
-        dataset['validation_summary'] = (pd.read_csv('validation/05_UWPR_rolls/validation_summary.csv')
+        dataset['chip_designs'] = pd.read_csv(paths.find('design/05_UWPR_rolls/chip137.csv'))
+        dataset['validation_summary'] = (pd.read_csv(paths.find('validation/05_UWPR_rolls/validation_summary.csv'))
          .drop('peak_center', axis=1)
         )
-        dataset['validation_uv'] = (csv_frame('validation/05_UWPR_rolls/s200/SG*/uv_data.csv', low_memory=False)
+        dataset['validation_uv'] = (csv_frame([str(q) for q in paths.find_all(
+             'validation/05_UWPR_rolls/s200/SG*/uv_data.csv')], low_memory=False)
          .pipe(clean_uv_table)
         )
-        f = 'datasets/05_UWPR_rolls/sec/uv_data.csv'
+        f = paths.find('datasets/05_UWPR_rolls/sec/uv_data.csv')
         dataset['library_uv_data'] = pd.read_csv(f)
 
         design_names = dataset['chip_designs'][['design_name', 'design']].drop_duplicates()
         dataset['published_data'] = load_rolls_si().merge(design_names, how='left')
 
     if dataset_name == '23_UWPR_CR_cages':
-        dataset['validation_uv'] = pd.read_csv('validation/23_UWPR_CR_cages/s6/uv_data.csv')
+        dataset['validation_uv'] = pd.read_csv(paths.find('validation/23_UWPR_CR_cages/s6/uv_data.csv'))
 
     if dataset_name == '31_HE_Tetrahedra':
-        dataset['validation_uv'] = pd.read_csv('validation/31_HE_Tetrahedra/s200/uv_data.csv')
+        dataset['validation_uv'] = pd.read_csv(paths.find('validation/31_HE_Tetrahedra/s200/uv_data.csv'))
 
     if 'chip176_BWLM' in dataset_name:
-        dataset['chip_designs'] = pd.read_csv('design/26_28_UWPR_chip176_BWLM/chip176_af2_hall_0.csv')
+        dataset['chip_designs'] = pd.read_csv(paths.find('design/26_28_UWPR_chip176_BWLM/chip176_af2_hall_0.csv'))
         design_names = dataset['chip_designs'][['design', 'design_name']].drop_duplicates()
-        dataset['published_data'] = (pd.read_csv('datasets/wicky_et_al_2022/HAL_exp_data.csv')
+        dataset['published_data'] = (pd.read_csv(paths.find('datasets/wicky_et_al_2022/HAL_exp_data.csv'))
          .rename(columns={'protomer_seq': 'design'})
          .merge(design_names)
         )
-        dataset['validation_summary'] = pd.read_csv('validation/26_28_UWPR_chip176_BWLM/validation_summary.csv')
+        dataset['validation_summary'] = pd.read_csv(paths.find('validation/26_28_UWPR_chip176_BWLM/validation_summary.csv'))
         add_bwlm_symmetries(dataset)
         add_bwlm_backbone(dataset)
 
     if dataset_name == '26_UWPR_chip176_BWLM':
-        f = 'datasets/26_UWPR_chip176_BWLM/library_sec/Pool1 001.zip'
+        f = paths.find('datasets/26_UWPR_chip176_BWLM/library_sec/Pool1 001.zip')
         dataset['library_uv_data'] = load_unicorn_zip(f)[1]
-        dataset['validation_uv'] = pd.read_csv('validation/26_28_UWPR_chip176_BWLM/s75/uv_data.csv')
+        dataset['validation_uv'] = pd.read_csv(paths.find('validation/26_28_UWPR_chip176_BWLM/s75/uv_data.csv'))
 
     if dataset_name == '28_UWPR_chip176_BWLM_S200':
-        f = 'datasets/28_UWPR_chip176_BWLM_S200/library_sec/Pool1 001.zip' #check this...
+        f = paths.find('datasets/28_UWPR_chip176_BWLM_S200/library_sec/Pool1 001.zip') #check this...
         dataset['library_uv_data'] = load_unicorn_zip(f)[1]
 
     if dataset_name == '23_UWPR_CR_cages':
-        dataset['designs'] = pd.read_csv('datasets/23_UWPR_CR_cages/complete_designs.csv')
+        dataset['designs'] = pd.read_csv(paths.find('datasets/23_UWPR_CR_cages/complete_designs.csv'))
     
     if dataset_name == '31_HE_Tetrahedra':
-        dataset['mass_photometry'] = load_mass_photometry_data(glob.glob('validation/31_HE_Tetrahedra/mass_photometry/*csv'))
-        dataset['mass_photometry_summary'] = process_mp_summary(mp_summary_to_df('validation/31_HE_Tetrahedra/mass_photometry/RESULTS.txt'))
+        dataset['mass_photometry'] = load_mass_photometry_data(
+            [str(q) for q in paths.find_all('validation/31_HE_Tetrahedra/mass_photometry/*csv')])
+        dataset['mass_photometry_summary'] = process_mp_summary(mp_summary_to_df(
+            paths.find('validation/31_HE_Tetrahedra/mass_photometry/RESULTS.txt')))
 
     return dataset
 
@@ -252,8 +255,8 @@ def add_extra_beta_barrel_tables(dataset):
         .fillna('other').str.replace('tudor2', 'tudor'))
     )
 
-    dataset['validation_summary'] = pd.read_csv('validation/01_UWPR_beta_barrels/validation_summary.csv')
-    dataset['validation_uv'] = (pd.read_csv('validation/01_UWPR_beta_barrels/DK_validation_chip137/uv_data.csv')
+    dataset['validation_summary'] = pd.read_csv(paths.find('validation/01_UWPR_beta_barrels/validation_summary.csv'))
+    dataset['validation_uv'] = (pd.read_csv(paths.find('validation/01_UWPR_beta_barrels/DK_validation_chip137/uv_data.csv'))
         .pipe(clean_uv_table)
     )
     
@@ -262,7 +265,7 @@ def add_extra_beta_barrel_tables(dataset):
     [['design_name', 'pdb_name']].drop_duplicates()
     )
     # data_archive/protease_assay/stability_scores/stability_scores.txt
-    f = 'datasets/kim_et_al_2023/stability_scores.txt'
+    f = paths.find('datasets/kim_et_al_2023/stability_scores.txt')
     dataset['protease_stability'] = (pd.read_csv(f, sep='\t')
     .rename(columns={'name': 'pdb_name'})
     .merge(name_map, how='left')
@@ -275,7 +278,7 @@ def add_extra_beta_barrel_tables(dataset):
 
     published_seqs = load_published_beta_barrel_seqs()
 
-    supporting_info = (csv_frame('datasets/kim_et_al_2023/s[3456].csv')
+    supporting_info = (csv_frame([str(q) for q in paths.find_all('datasets/kim_et_al_2023/s[3456].csv')])
     .assign(dk_index_publication=lambda x: x['design'].str.split('_').str[0].astype(int))
     .rename(columns={'design': 'design_name_publication'})
     )
@@ -287,7 +290,7 @@ def add_extra_beta_barrel_tables(dataset):
     )
     
 
-    f = 'datasets/01_UWPR_beta_barrels/sec/chromatograms.csv_uv_data.csv.gz'
+    f = paths.find('datasets/01_UWPR_beta_barrels/sec/chromatograms.csv_uv_data.csv.gz')
     dataset['library_uv_data'] = pd.read_csv(f)
 
 
@@ -311,7 +314,7 @@ def summarize_pdbs():
     # TODO: check that pdb files with the same sequence have the same
     # atomic coordinates / file hash
 
-    pdb_files = glob('design/**/*pdb')
+    pdb_files = [str(q) for q in paths.find_all('design/**/*pdb')]
     remove = 'predict_pipeline', 'to_predict'
     pdb_files = [x for x in pdb_files if not any(y in x for y in remove)]
     from joblib import Parallel, delayed
@@ -361,7 +364,7 @@ def transparent_screenshot(save_as, background_only=False):
     
 
 def load_scaffold_predictions(app):
-    with set_cwd('design/predict_pipeline/'):
+    with set_cwd(paths.find('design/predict_pipeline')):
         db_url = app.get_db_url()
         dock_ids = app.load_ids_directly('STORE_ms_scaffolds')
     #     scaffold_ids = app.read_sql('elect ')
@@ -446,13 +449,13 @@ def load_unicorn_zip(f):
 
 def load_rolls_si():
     n_term_linker = 'HHHHHHGSENLYFQGSG'
-    f = 'datasets/gerben_et_al_2023/from_si.fasta'
+    f = paths.find('datasets/gerben_et_al_2023/from_si.fasta')
     df_seqs = (read_fasta(f, as_df=True)
      .assign(sg_index=lambda x: x['name'].str.extract('sg(\d+)_')[0].astype(int))
      .assign(design=lambda x: x['seq'].str.replace(n_term_linker, ''))
     )
 
-    f = 'datasets/gerben_et_al_2023/bi2c00497_si_002.xlsx'
+    f = paths.find('datasets/gerben_et_al_2023/bi2c00497_si_002.xlsx')
     A = (pd.read_excel(f, sheet_name='Surface re-design')
      .pipe(normalize_column_names)
      .iloc[:105, 1:]
@@ -517,7 +520,7 @@ def dk_match_pdb_and_SEC_val(identifiers, dk):
 
 
 def load_published_beta_barrel_seqs():
-    f = 'datasets/kim_et_al_2023/dataset_S1.tar.gz'
+    f = paths.find('datasets/kim_et_al_2023/dataset_S1.tar.gz')
     d = extract_matches_from_tar_gz(f, 'designs.*pdb')
     d = {k.split('/')[-1][:-4]: parse_pdb_sequences(v.decode())['A'] for k,v in d.items()}
     df = (pd.Series(d).reset_index()
@@ -636,7 +639,7 @@ def plot_optimization(dataset):
 
 def load_6mrr_5k():
     dataset = {}
-    with set_cwd('datasets/00_6MRR_with_5k_barcodes'):
+    with set_cwd(paths.find('datasets/00_6MRR_with_5k_barcodes')):
         dataset['sample_info'] = pd.read_csv('sample_info.csv')
         dataset['MS2_ions'] = csv_frame('process/Loo_2020_0824_RJ_{sample}.matched_ions.csv')
     return dataset
