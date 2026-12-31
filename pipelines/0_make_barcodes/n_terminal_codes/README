@@ -5,3 +5,18 @@ sbatch run.sh run_101 --cores 8
 
 if you're running interactively, request ample resources (128g, 1-10 cpus) and run with:
 ./run.sh run_101 --cores 8
+
+NOTE ON THE barcodes_ms1_*.csv FILES IN THIS DIRECTORY
+------------------------------------------------------
+They are example outputs from an earlier run and they do NOT match what run_101 produces now,
+nor the published N-terminal library. Do not treat them as expected output.
+
+They were generated before resources/rule_sets.csv was corrected, when run101_noDE_termK still
+had the 9-residue interior alphabet AGINPQSTV; every barcode in them is drawn from AGIKNPQSTV
+and there are 20,772-36,665 of them. The corrected rule set, which is what reproduces the paper,
+has the 13-residue interior alphabet ADEGILNPQSTVY with a terminal K, so a run today returns
+barcodes containing D, E, L and Y that appear nowhere in these files.
+
+The published N-terminal v2 library is 74,941 barcodes and is committed at
+barcode_libraries/barcoded_vectors/N_terminal_barcode_library.csv. That file, not these, is the
+reference for what the paper used.

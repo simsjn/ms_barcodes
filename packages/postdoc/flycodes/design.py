@@ -849,8 +849,15 @@ def add_prosit_koina(df, d_spectra, d_irt, collision_energy, col='sequence',
 
         irt = d_irt.predict({'peptide_sequences': inputs['peptide_sequences']},
                             df_output=False, disable_progress_bar=disable_progress_bar)
-        # Prosit's iRT model has a single output, named `irt` by Koina and `iRT` here.
-        irt_values = np.asarray(list(irt.values())[0]).reshape(len(peptides), -1)
+        # Prosit's iRT model names its single output `irt`. Take it by name rather than by
+        # position: were the model ever to gain a second output, taking the first value of the
+        # dict would write some other array into `iRT` and put every barcode in the wrong
+        # `iRT_bin`, with nothing to show for it.
+        if 'irt' not in irt:
+            raise ValueError(
+                f'Koina iRT model returned no "irt" output; got {sorted(irt)}. '
+                'add_prosit_koina needs that output to fill the iRT column.')
+        irt_values = np.asarray(irt['irt']).reshape(len(peptides), -1)
         df_['iRT'] = irt_values[:, 0]
 
         spectra = d_spectra.predict(inputs, df_output=False,
@@ -858,15 +865,28 @@ def add_prosit_koina(df, d_spectra, d_irt, collision_energy, col='sequence',
         intensities = np.asarray(spectra['intensities'])
         annotations = np.asarray(spectra['annotation'])
         # Prosit returns a fixed-width fragment vector, so the annotations are the same for
-        # every peptide and the first row can name the columns. That is checked rather than
-        # assumed: if it ever stopped holding, the intensities would silently land in the
-        # wrong columns.
+        # every peptide and the first row can name the columns. All of that is checked rather
+        # than assumed. Silence is the danger here, not an exception: with no fragment columns
+        # added, sort_by_spectral_efficiency scores every barcode zero, add_usable_ion_count
+        # counts none, and filter_by_ms1_resolution still writes a barcodes_ms1_*.csv that
+        # looks right but was selected with no fragment-ion evidence at all.
+        if annotations.ndim != 2 or annotations.shape != intensities.shape:
+            raise ValueError(
+                f'Koina returned annotations of shape {annotations.shape} against intensities '
+                f'of shape {intensities.shape}; add_prosit_koina needs one annotation per '
+                'predicted intensity to name the fragment columns.')
         if not (annotations == annotations[0]).all():
             raise ValueError(
                 'Koina returned per-peptide fragment annotations that are not identical '
                 'across rows; add_prosit_koina assumes a fixed fragment vector and would '
                 'otherwise mislabel intensities.')
         names = [_koina_ion_column(a) for a in annotations[0]]
+        if not any(name is not None for name in names):
+            raise ValueError(
+                'None of the fragment annotations Koina returned could be parsed into a column '
+                f'name; the first few were {list(annotations[0][:5])}. add_prosit_koina expects '
+                'annotations spelled like b"y1+1", and would otherwise add no fragment columns '
+                'at all while appearing to succeed.')
 
         for position, name in enumerate(names):
             if name is None:

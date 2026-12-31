@@ -4,9 +4,9 @@
 #SBATCH --mem=128g
 #SBATCH -o logs/sbatch_%A.out
 #SBATCH -e logs/sbatch_%A.out
-#SBATCH -J make_n-term_codes
+#SBATCH -J make_c-term_codes
 
-# Usage: sbatch run.sh run_101 --cores 8
+# Usage: sbatch run.sh run_103 --cores 8
 
 # Input args
 RUN=$1

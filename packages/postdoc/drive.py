@@ -89,9 +89,25 @@ def list_files(service):
     return {x['name']: x['id'] for x in items}
 
 
-def update_resources():
+def update_resources(force=False):
+    """Refresh resources/rule_sets.csv from the 'MS barcoding/rule sets' Drive sheet.
+
+    Refuses to overwrite an existing rule_sets.csv unless `force=True`. That file is committed
+    to the repository and is what reproduces the published barcode libraries: run101_noDE_termK
+    gives the N-terminal set (ADEGILNPQSTVY interior, terminal K) and run103_JS_rules_termR the
+    C-terminal set (ADEGLNPQSTVY, terminal R). The Drive sheet is private, is not versioned
+    alongside the code, and has drifted from the committed rules before, so overwriting from it
+    silently changes which barcodes the pipeline designs. Pass force=True only if you mean to
+    replace the published rules, and check the diff before committing the result.
+    """
     from .constants import RULE_SETS
-    
+
+    if os.path.exists(RULE_SETS) and not force:
+        raise FileExistsError(
+            f'{RULE_SETS} already exists and is the committed copy that reproduces the '
+            'published barcode libraries. Refusing to overwrite it from the Drive sheet; '
+            'pass force=True if that is really what you want.')
+
     drive = Drive()
     df_rules = drive('MS barcoding/rule sets', header=[0, 1])
     df_rules.columns = pd.MultiIndex.from_tuples(df_rules.columns.to_list())
