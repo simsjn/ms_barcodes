@@ -2,3 +2,7 @@
 # Python bytecode
 __pycache__/
 *.pyc
+
+# figure output written by make_figures.py (repository root only, not the
+# scripts/paper/figures package)
+/figures/
