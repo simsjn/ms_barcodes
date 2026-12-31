@@ -345,7 +345,9 @@ def plot_elution_density(df, color_by = 'Oligomer', palette = 'colorblind', show
 
 def plot_standards(pdb_dir=None):
     if pdb_dir is None:
-        paths.missing('standards_pdb')
+        # The eight SEC calibration standards, deposited as PDB models alongside the
+        # calibration measurements. The trailing separator is what the glob below expects.
+        pdb_dir = f"{paths.find('validation/sec_standards')}/"
     test_files = glob.glob(f'{pdb_dir}*pdb')
     y_vals = []
     for i in test_files:

@@ -81,23 +81,18 @@ def find_all(relative, required=True):
 # --------------------------------------------------------------------------------------------
 # Files that are NOT in the deposit.
 #
-# Two inputs the original scripts read are absent from the published record, so the figure code
-# that needs them cannot run from the deposit alone:
+# One input the original scripts read is absent from the published record, so the figure code
+# that needs it cannot run from the deposit alone. (The SEC standards' PDB models, which the old
+# code read from /projects/ms/sec/standards_pdb/, ARE deposited - under
+# validation/sec_standards/ - and plot_standards now reads them from there.)
 #
-#   * /projects/ms/sec/standards_pdb/ - PDB models of the SEC calibration standards, used only by
-#     js.plot_standards to draw the standards on the calibration curve. The calibration itself is
-#     in validation/sec_standards/.
 #   * /home/bwicky/af2/hallucination/production/DF_pooled_assay/selected_protparam.csv - a
 #     per-design protparam table from the hallucination pipeline, read by js.py when assembling
 #     the hallucinated-oligomer figure.
 #
-# Both are named here rather than silently left broken. Code paths depending on them raise with
-# this explanation; everything else runs.
+# It is named here rather than silently left broken: the code path depending on it raises with
+# this explanation, and everything else runs.
 MISSING_FROM_DEPOSIT = {
-    'standards_pdb': (
-        'PDB models of the SEC standards are not in the Zenodo deposit; only the calibration '
-        'measurements are (validation/sec_standards/). plot_standards cannot draw the standards '
-        'without them.'),
     'selected_protparam': (
         'selected_protparam.csv, from the AF2 hallucination pipeline, is not in the Zenodo '
         'deposit. The hallucinated-oligomer panel that reads it cannot be regenerated from the '
