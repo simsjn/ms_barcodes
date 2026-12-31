@@ -6,3 +6,6 @@ __pycache__/
 # figure output written by make_figures.py (repository root only, not the
 # scripts/paper/figures package)
 /figures/
+
+# .raw links recreated by `ms_app 0_setup`; the files live in ProteomeXchange PXD059224
+pipelines/3_ms_analysis/*/input/*.raw
