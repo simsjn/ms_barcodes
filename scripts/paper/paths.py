@@ -78,28 +78,7 @@ def find_all(relative, required=True):
     return [Path(h) for h in hits]
 
 
-# --------------------------------------------------------------------------------------------
-# Files that are NOT in the deposit.
-#
-# One input the original scripts read is absent from the published record, so the figure code
-# that needs it cannot run from the deposit alone. (The SEC standards' PDB models, which the old
-# code read from /projects/ms/sec/standards_pdb/, ARE deposited - under
-# validation/sec_standards/ - and plot_standards now reads them from there.)
-#
-#   * /home/bwicky/af2/hallucination/production/DF_pooled_assay/selected_protparam.csv - a
-#     per-design protparam table from the hallucination pipeline, read by js.py when assembling
-#     the hallucinated-oligomer figure.
-#
-# It is named here rather than silently left broken: the code path depending on it raises with
-# this explanation, and everything else runs.
-MISSING_FROM_DEPOSIT = {
-    'selected_protparam': (
-        'selected_protparam.csv, from the AF2 hallucination pipeline, is not in the Zenodo '
-        'deposit. The hallucinated-oligomer panel that reads it cannot be regenerated from the '
-        'deposit alone.'),
-}
-
-
-def missing(key):
-    """Raise for an input that the deposit does not contain, saying which and why."""
-    raise FileNotFoundError(MISSING_FROM_DEPOSIT[key])
+# Every input the figure code reads is in the deposit. The one file that was not,
+# selected_protparam.csv from the AF2 hallucination pipeline, was needed only by a superseded
+# function in js.py that nothing called; that function has been removed, so no code path here
+# depends on a file the published record does not contain.

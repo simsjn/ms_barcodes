@@ -400,76 +400,14 @@ def plot_standards(pdb_dir=None):
                ylabel = 'Calculated stokes radius (nm)')
     plt.show()
 
-def extract_oligo(r):
-    name = r['Name']
-    sname = re.split('C[0-9]_', name)
-    
-    if len(sname) == 1:
-        return 'C1'
-    
-    else:
-        for sn in sname:
-            name = name.replace(sn, '')
-        return name.replace('_', '')
+# aggregate_BWLM_consensus_information() and its helper extract_oligo() were removed here.
+# They were a superseded way of attaching hydrodynamic radii and oligomeric state to the
+# hallucinated-oligomer designs, nothing called them, and the only input they needed that
+# is absent from the Zenodo deposit was selected_protparam.csv, from the hallucination
+# pipeline. What the paper uses instead is DF.load_bwlm_calibrated() with
+# DF.load_bwlm_backbone_stats(), which read design/radii.csv - deposited, so they run.
+# The removed code is in the history if it is ever wanted.
 
-def aggregate_BWLM_consensus_information(dataset):
-    #assert column in ['S75', 'S200'], 'column param must be either "S75" or "S200" to load data from either run'
-        
-    chains = pd.DataFrame(columns = ['backbone', 'pdb_path', 'n_chains', 'rad_hydro', 'rad_gyr'])
-    try:
-        backbones = [str(p) for p in paths.find_all(
-            'design/26_28_UWPR_chip176_BWLM/test_set_AF2_hallucinated/pdbs/x*/*pdb')]
-    except:
-        backbones = [str(p) for p in paths.find_all(
-            'design/26_28_UWPR_chip176_BWLM/test_set_AF2_hallucinated/pdbs/x*/*pdb')]
-        
-    for pdb_file in tqdm(backbones):
-        name = pdb_file.split('/')[-1][:-4]
-        num_chains = len(pdbreader.read_pdb(pdb_file)['ATOM'].chain.unique())
-        rad_hydro, rad_gyr = get_radius(pdb_file)
-        chains.loc[len(chains)] = [name, pdb_file, num_chains, rad_hydro/10, rad_gyr/10]               
-    
-    # analysis done be BWLM, DF, and later, JNS
-    df1 = dataset['sec_consensus_metrics'].copy() #pd.read_csv('/projects/ms/analysis/28_UWPR_chip176_BWLM_S200/process/sec_consensus_metrics.csv')
-    df2 = pd.read_csv(paths.find('datasets/26_UWPR_chip176_BWLM/designs.csv'))[['design_name', 'pdb_file']].drop_duplicates()
-    df3 = pd.read_csv(paths.missing('selected_protparam'))
-    df4 = pd.read_csv(paths.find(
-        'validation/26_28_UWPR_chip176_BWLM/chip176_designs.csv.gz'))
-    df = df1.merge(df2, left_on='design_name', right_on='design_name')
-    df = df.merge(df3, left_on='pdb_file', right_on='Name')
-    df4['exp_aa'] = df4.apply(lambda z: 'MSG' + z['assembly'] + 'SGSGHHHHHH',axis=1)
-    df4['tag_length_nm'] = df4.apply(lambda z: 3.6/11*len(z['exp_aa'][z['exp_aa'].rfind('GSK'):]), axis=1)
-    df4['oligo_mw'] = df4.apply(lambda z: get_molecular_weight(z['exp_aa']),axis=1)
-    df4['design_mean_MW'] = df4.groupby('design_name')['oligo_mw'].transform('mean')
-    df4['tag_mean_length'] = df4.groupby('design_name')['tag_length_nm'].transform('mean')
-    df = df.merge(df4[['design_name', 'design_mean_MW', 'oligo_mw', 'tag_mean_length']]).drop_duplicates('design_name').reset_index(drop=True)
-    
-    # The original read this from two cluster locations, falling back from one to the other;
-    # both held the published Wicky et al. 2022 metrics, which are in the deposit.
-    bwlm_metrics = pd.read_csv(paths.find('datasets/wicky_et_al_2022/merged_data.csv'))
-        
-    bwlm_metrics['backbone'] = bwlm_metrics.apply(lambda z: z['design_name_original'][:z['design_name_original'].rfind('_')], axis=1)
-    bwlm_metrics = bwlm_metrics.merge(chains, on='backbone') 
-    
-    df = df.merge(bwlm_metrics[['design_name','pdb_path', 'n_chains','rad_hydro', 'rad_gyr']], on='design_name', how='left')
-    
-    df['Oligomer'] = df.apply(extract_oligo, axis=1)
-    df.sort_values('Oligomer', inplace=True)
-    df['oligo_concordance'] = df['Oligomer'].apply(lambda x: int(x[1])) == df['n_chains']
-    for ind, row in df.iterrows():
-        if (row['oligo_concordance'] == False) & (row['n_chains']>0):
-            df.loc[ind, 'Oligomer'] = f"C{int(row['n_chains'])}"
-    
-    df['oligo_mw'] = (df['design_mean_MW'])* df['Oligomer'].apply(lambda x: int(x[1])) # correct mass w/ tag mass
-    df['log10mw'] = np.log10(df['oligo_mw'])
-    df.sort_values('Oligomer', inplace=True)
-    
-    df['log10mw'] = np.log10(df['oligo_mw'])
-    df['radius'] =  df['rad_hydro']
-    
-    df['Kav'] = df.apply(lambda z: peak2Kav(z['peak_center'], column_dict = calibration_dict['S75']), axis=1)
-    df['root_neg_log_Kav'] = df.apply(lambda z: np.sqrt(-np.log10(z['Kav'])),axis=1)
-    return df
 
 def get_molecular_weight(sequence, monoisotopic = False):
     if ('*' not in sequence) & ('X' not in sequence):

@@ -34,17 +34,19 @@ is resolved by `paper/paths.py` against a local copy of the published data.
 `paths.find` raises with the path it tried and the deposit's DOI when something is missing, so a
 wrong `MS_BARCODES_DATA` says so immediately instead of failing deep inside a plotting call.
 
-### One input is not in the deposit
+### Everything the figures need is in the deposit
 
-**`selected_protparam.csv`**, a per-design table from the AF2 hallucination pipeline, read when
-assembling the hallucinated-oligomer panel, is absent from the published record. That code path
-raises saying so rather than failing obscurely.
-
-Everything else runs from the deposit, including the SEC calibration standards: the eight PDB
+The SEC calibration standards included: the eight PDB
 models the old code read from `/projects/ms/sec/standards_pdb/` are deposited under
 `validation/sec_standards/` (Thyroglobulin 7B75, Ferritin 3RGD, Aldolase 7VDC, Conalbumin 1AIV,
 Ovalbumin 1UHG, Carbonic anhydrase 1KOP, RNase A 1FS3, Aprotinin 3LDJ), and `plot_standards`
 reads them from there.
+
+One file the original code read is not deposited - `selected_protparam.csv`, a per-design table
+from the AF2 hallucination pipeline. Nothing needs it: its only reader was a superseded function
+in `js.py` that nothing called, and it has been removed. The paper's hallucinated-oligomer panel
+comes from `DF.load_bwlm_calibrated` and `DF.load_bwlm_backbone_stats`, which read
+`design/radii.csv` from the deposit.
 
 ### What changed from the version that ran on the cluster
 
